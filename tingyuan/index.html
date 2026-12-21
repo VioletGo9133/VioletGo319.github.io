@@ -59,6 +59,9 @@ main{width:94%;padding-top:0}header{height:41px;margin-bottom:0}#cover{aspect-ra
 @media(orientation:landscape) and (max-width:640px) {
 .hand #cover{padding-bottom:0}.hand #cover:before{background:linear-gradient(transparent 63%,#031216da 98%)}.hand #cover img{position:absolute}.hand .entry{width:43%}.hand .entry p{font-size:11px}
 }
+#framewait[hidden]{display:none!important}
+#framewait{position:absolute;inset:0 0 40px;z-index:7;display:flex;gap:15px;align-items:center;justify-content:center;background:#06171b;color:#edcd95}
+#retryframe{border:1px solid #cb944e;padding:10px 12px;border-radius:5px}
 </style>
 </head>
 <body>
@@ -74,11 +77,11 @@ main{width:94%;padding-top:0}header{height:41px;margin-bottom:0}#cover{aspect-ra
 </section>
 <div class="row phone"><span><kbd>左摇杆</kbd>移动</span><span><kbd>右侧拖动</kbd>看向四周</span><span><kbd>跑</kbd>切换奔跑</span><span><kbd>交互</kbd>拾取 / 对话</span><span><kbd>捂耳</kbd>长按</span><span><kbd>···</kbd>背包与异闻</span></div>
 <div class="row computer"><span><kbd>WASD</kbd>移动</span><span><kbd>Shift</kbd>奔跑</span><span><kbd>E</kbd>交互 / 长按跳过</span><span><kbd>F</kbd>手电</span><span><kbd>Q</kbd>捂耳</span><span><kbd>N</kbd>记忆之书</span><span><kbd>M</kbd>地图</span><span><kbd>P</kbd>暂停</span></div>
-<footer><div><p class="note"><strong>入洞前请留意</strong>　含鬼魂突脸与骷髅。可在游戏设置中开启「减弱惊吓与扭曲」。首次准备场景可能需要一些时间，靠岸时画面可能短暂停留。旧浏览器可能需要下载约 64 MB。</p>
+<footer><div><p class="note"><strong>入洞前请留意</strong>　含鬼魂突脸与骷髅。可在游戏设置中开启「减弱惊吓与扭曲」。加载中断时可点「兼容重试」。首次渡船和靠岸需要准备场景。旧浏览器可能需要下载约 64 MB。</p>
 <p class="note">进度只保存在当前设备的浏览器。清除网站数据可能丢失进度，与 Windows 版不互通。欢迎通过「反馈建议」告诉我们哪里卡关、哪里最让你紧张。提交需登录 GitHub，内容公开。</p></div>
 <nav><a href="GODOT_LICENSES.txt" target="_blank" rel="noopener">引擎许可</a><a href="OFL.txt" target="_blank" rel="noopener">字体许可</a></nav></footer>
 </main>
-<div hidden id="stage"><div id="turn"><i></i><strong>请横屏游玩</strong><span>关闭屏幕方向锁定，将手机横过来。</span><button id="leave">返回试玩页</button></div><iframe title="听渊 · 闻声归墟" allow="autoplay; fullscreen"></iframe>
+<div hidden id="stage"><div id="turn"><i></i><strong>请横屏游玩</strong><span>关闭屏幕方向锁定，将手机横过来。</span><button id="leave">返回试玩页</button></div><div id="framewait" hidden>正在连接渡口… <button id="retryframe">重新连接</button></div><iframe title="听渊 · 闻声归墟" allow="autoplay; fullscreen"></iframe>
 <div id="tools"><button id="home">‹ 返回试玩页</button><span>单击画面控制视角　·　Esc 释放鼠标　·　P 暂停　·　E 交互</span><nav><button id="full">全屏</button><a class="feedback" target="_blank" rel="noopener noreferrer">反馈建议 ↗</a></nav></div></div>
 <script>
 const $=x=>document.querySelector(x),frame=$('iframe'),stage=$('#stage');
@@ -95,11 +98,16 @@ const select=value=>{
 };
 select(touch);$('#pad').onclick=()=>select(true);$('#keys').onclick=()=>select(false);
 let launched=false;
+$('#retryframe').onclick=()=>{frame.src='play.html?v=aa0421d393&touch='+(touch?1:0)+'&safe=1&retry='+Date.now()};
+window.addEventListener('message',e=>{
+ if(e.origin===location.origin&&e.source===frame.contentWindow&&['ty-loader','ty-running'].includes(e.data))$('#framewait').hidden=true
+});
 const landscape=matchMedia('(orientation:landscape)');
 function launch(){
  if(launched||stage.hidden||touch&&!landscape.matches)return;
  launched=true;
- frame.src='play.html?v=da6eb64689&touch='+(touch?1:0);
+ $('#framewait').hidden=false;
+ frame.src='play.html?v=aa0421d393&touch='+(touch?1:0)+(new URLSearchParams(location.search).get('safe')==='1'?'&safe=1':'');
  frame.focus();
 }
 landscape.addEventListener('change',()=>{launch();if(frame.contentWindow&&touch&&!landscape.matches)frame.contentWindow.postMessage('ty-rotate',location.origin)});

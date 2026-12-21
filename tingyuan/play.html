@@ -26,74 +26,20 @@ body {
 	outline: none;
 }
 
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
+#status{position:fixed;inset:0;background:#061417;visibility:visible;z-index:90}
+#status-splash{width:100%;height:100%;object-fit:contain}
+#panel,#lost{box-sizing:border-box;position:absolute;bottom:6%;left:50%;transform:translateX(-50%);padding:13px 20px;width:min(465px,85vw);background:rgba(3,18,21,.94);border:1px solid #bd9353a6;text-align:center;color:#edd3a0;letter-spacing:.09em;font:17px/1.4 system-ui,sans-serif;border-radius:5px}
+#lost{bottom:27%;z-index:99}
+#status-progress{display:block;width:100%;height:7px;margin-top:11px;accent-color:#dcac63}
+#status-notice{max-height:25vh;overflow:auto;font-size:14px;color:#f7e5bd;overflow-wrap:anywhere;letter-spacing:.02em}
+#status-notice:empty,[hidden]{display:none!important}
+#status-notice:not(:empty){margin-top:9px}
+#panel button,#lost button{margin:12px 5px 0;padding:8px 14px;border:1px solid #d1ad71;border-radius:5px;background:#e6c48c;color:#0b1b1f;font:600 16px/1.35 system-ui,sans-serif}
+#panel #leave{background:transparent;color:#f2d8aa}
+#caption::before{display:inline-block;vertical-align:-2px;content:"";margin-right:12px;width:14px;height:14px;border-radius:50%;border:2px solid #78542e;border-top-color:#efcc88;animation:loading 1.2s linear infinite}
+@keyframes loading{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#caption::before{animation:none}}
 
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
-
-#status {
-	background-color: #07181d;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	visibility: hidden;
-}
-
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
-}
-
-#status-splash.show-image--false {
-	display: none;
-}
-
-#status-splash.fullsize--true {
-	height: 100%;
-	width: 100%;
-	object-fit: contain;
-}
-
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
-}
-
-#status-progress, #status-notice {
-	display: none;
-}
-
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
-}
-
-#status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
-	overflow: hidden;
-	padding: 1rem;
-	text-align: center;
-	z-index: 1;
-}
-		
-#status{background:#041216}
-#status-progress{width:min(470px,74vw);height:6px;accent-color:#dfb56f;bottom:11%;color:#dfb56f}
-#caption{position:absolute;bottom:calc(11% + 16px);letter-spacing:.1em;padding:8px 20px;background:rgba(4,17,19,.89);border-radius:3px;text-align:center;color:#f1d8a1;font:clamp(16px,3vw,19px) "Microsoft YaHei",sans-serif}
-#status-notice{background:#231d19;border:1px solid #997050;z-index:3}
 </style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
@@ -108,142 +54,171 @@ body {
 			Your browser does not support JavaScript.
 		</noscript>
 
-		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
-			<div id="caption">正在准备渡船，请稍候…</div><progress id="status-progress"></progress>
-			<div id="status-notice"></div>
-		</div>
-
-		<link rel="stylesheet" href="touch.css?v=da6eb64689">
-        <script src="touch.js?v=da6eb64689"></script>
-        <script>
-        window.tyFetch=async file=>{
-          const kind=String(file).split('.').pop();
-          if(!['pck','wasm'].includes(kind))return fetch(file);
-          const version=kind==='wasm'?'aa99db51153b':'83a84a753c89';
-          if(typeof DecompressionStream!=='undefined'){
-            try{
-              const r=await fetch('stream-'+kind+'.bin?v='+version,{cache:'force-cache'});
-              if(r.ok && r.body){
-                return new Response(r.body.pipeThrough(new DecompressionStream('gzip')),{
-                 headers:{'Content-Type':kind==='wasm'?'application/wasm':'application/octet-stream'}
-                });
-              }
-            }catch{}
-          }
-          return fetch(file+'?v='+version,{cache:'force-cache'});
-        };
-        </script>
-        <script src="index.js?v=da6eb64689"></script>
-		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":24789148,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const GODOT_THREADS_ENABLED = false;
-GODOT_CONFIG.onExit=()=>window.parent.postMessage("tingyuan-exit",location.origin);
-const engine = new Engine(GODOT_CONFIG);
-const caption=document.getElementById("caption");
-
-(function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
-
-	let initializing = true;
-	let statusMode = '';
-
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
-	}
-
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
-		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
-	}
-
-	function displayFailureNotice(err) {
-		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
-		caption.textContent='加载失败，请返回试玩页重试或下载 Windows 版。';
-        setStatusMode('notice');
-		initializing = false;
-	}
-
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
-	});
-
-	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
-		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
-		}
-	} else {
-		setStatusMode('progress');
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					caption.textContent = current>=total ? '正在布置渡口，首次打开请稍候。' : '正在读取 · '+Math.floor(current*100/total)+'%';
-                    statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
-			},
-		}).then(() => {
-			setStatusMode('hidden');
-		}, displayFailureNotice);
-	}
-}());
-		</script>
-	</body>
-</html>
-
+		<div id="lost" hidden>画面已中断。请返回试玩页后兼容启动。<button onclick="location.reload()">重新载入</button></div>
+<div id="status">
+  <img id="status-splash" class="fullsize--true use-filter--true" src="index.png" alt="">
+  <div id="panel" role="status" aria-live="polite">
+    <div id="caption">正在准备渡船</div>
+    <progress id="status-progress"></progress>
+    <div id="status-notice"></div>
+    <div id="actions" hidden><button id="retry">兼容重试</button><button id="leave">返回试玩页</button></div>
+  </div>
+</div>
+<link rel="stylesheet" href="touch.css?v=aa0421d393">
+<script>
+/* Single-threaded Godot 4.7 launch. Keep this inline so the failure UI also
+   works if a script or a stream fails before the engine becomes available. */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), status=$('status'),caption=$('caption'),meter=$('status-progress'),notice=$('status-notice');
+const query=new URLSearchParams(location.search),safe=query.get('safe')==='1';
+const ios=/iPhone|iPod|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+window.tyApple=ios || (navigator.vendor==='Apple Computer, Inc.' && /Safari/.test(navigator.userAgent));
+window.tySafe=safe;
+let finished=false,failed=false,last=Date.now(),stage='准备启动',hintTimer,completed=0;
+let config=null;
+const files={wasm:'aa99db51153b',pck:'c9003dfd6338'};
+function report(message){stage=message;caption.textContent=message;last=Date.now()}
+function failure(err){
+ if(failed||finished)return;
+ failed=true;clearInterval(hintTimer);
+ console.error('Tingyuan launch failed',stage,err);
+ caption.textContent='未能完成'+stage.split(' · ')[0];
+ notice.textContent=(err&&err.message||String(err)).slice(0,175);
+ meter.hidden=true;
+ $('actions').hidden=false;
+}
+window.tyBootError=failure;
+function message(value){if(parent!==window)parent.postMessage(value,location.origin)}
+message('ty-loader');
+$('retry').onclick=()=>{const url=new URL(location.href);url.searchParams.set('safe','1');url.searchParams.set('retry',String(Date.now()));location.replace(url.href)};
+$('leave').onclick=()=>{if(window===parent)location.href='./';else message('tingyuan-exit')};
+$('canvas').addEventListener('webglcontextlost',e=>{
+ if(!finished)failure(new Error('图形内存不足或渲染中断，请点兼容重试。'));
+ else {document.getElementById('lost').hidden=false;}
+});
+window.addEventListener('error',e=>{if(!finished&&e.message)failure(new Error(e.message))});
+window.addEventListener('unhandledrejection',e=>{if(!finished)failure(e.reason||new Error('浏览器初始化未完成。'))});
+hintTimer=setInterval(()=>{
+ if(finished||failed)return;
+ if(Date.now()-last>18000){notice.textContent='如果画面没有变化，可以尝试兼容启动。';$('actions').hidden=false}
+},1500);
+function script(src){
+ return new Promise((resolve,reject)=>{
+  const node=document.createElement('script');node.src=src;
+  node.onload=resolve;node.onerror=()=>reject(new Error('启动脚本没有下载成功，请检查网络后重试。'));
+  document.head.appendChild(node)
+ });
+}
+const label=kind=>kind==='wasm'?'加载引擎':'读取游戏资源';
+function track(kind,n,done=false){
+ const expected=config.fileSizes['index.'+kind];
+ const percent=Math.floor(100*Math.min(1,n/expected));
+ const text=label(kind)+' · '+percent+'%';
+ if(caption.textContent!==text)report(text);
+ last=Date.now();
+ meter.value=(completed+Math.min(n,expected))/meter.max;
+ if(done)completed+=expected;
+}
+function timeout(promise,controller){
+ let id;
+ return Promise.race([promise,new Promise((_,reject)=>{id=setTimeout(()=>{
+  reject(new Error('网络传输中断，请检查连接。'));controller.abort()
+ },22000)})]).finally(()=>clearTimeout(id))
+}
+async function transfer(kind,plain){
+ const ctrl=new AbortController();
+ const packed=!plain&&typeof DecompressionStream==='function';
+ const path=packed?'stream-'+kind+'.bin':'index.'+kind;
+ const url=path+'?v='+files[kind];
+ const r=await timeout(fetch(url,{cache:(plain||query.has('retry'))?'reload':'force-cache',signal:ctrl.signal}),ctrl);
+ if(!r.ok||!r.body)throw new Error('资源请求失败（HTTP '+r.status+'）');
+ const body=packed?r.body.pipeThrough(new DecompressionStream('gzip')):r.body;
+ const reader=body.getReader();
+ const expected=config.fileSizes['index.'+kind];
+ let offset=0;
+ return new Response(new ReadableStream({
+  async pull(sink){
+   try{
+    const part=await timeout(reader.read(),ctrl);
+    if(part.done){
+     if(offset!==expected)throw new Error('资源下载不完整。');
+     track(kind,offset,true);
+     if(kind==='wasm')report('初始化引擎');
+     sink.close();return;
+    }
+    offset+=part.value.byteLength;
+    if(offset>expected)throw new Error('资源版本不一致。');
+    sink.enqueue(part.value);track(kind,offset);
+   }catch(error){ctrl.abort();sink.error(error)}
+  },
+  cancel(reason){ctrl.abort();return reader.cancel(reason).catch(()=>{})}
+ }),{headers:{'Content-Type':kind==='wasm'?'application/wasm':'application/octet-stream'}})
+}
+// Read the pack directly into one exact-size buffer. The filesystem takes ownership.
+async function collect(r,kind){
+ const reader=r.body.getReader(),data=new Uint8Array(config.fileSizes['index.'+kind]);
+ let i=0;
+ for(;;){const chunk=await reader.read();if(chunk.done)break;data.set(chunk.value,i);i+=chunk.value.length}
+ if(i!==data.length)throw new Error('文件不完整，请重试。');
+ return data.buffer
+}
+window.tyFetch=file=>file==='index.wasm'?transfer('wasm',false).catch(()=>{report('重新读取引擎');return transfer('wasm',true)}):fetch(file);
+window.tyInstantiate=async (r,imports)=>{
+ try{
+  if(!safe&&typeof WebAssembly.instantiateStreaming==='function')return await WebAssembly.instantiateStreaming(Promise.resolve(r),imports);
+  return await WebAssembly.instantiate(await collect(r,'wasm'),imports)
+ }catch(err){
+  console.warn('Engine download or streaming failed. Retrying the original binary.',String(err));
+  completed=0;report('重新读取引擎');
+  return await WebAssembly.instantiate(await collect(await transfer('wasm',true),'wasm'),imports)
+ }
+};
+async function loadPack(engine){
+ let pack;
+ try{pack=await collect(await transfer('pck',false),'pck')}
+ catch(err){
+  console.warn('Retrying original game pack.',String(err));completed=config.fileSizes['index.wasm'];
+  report('重新读取游戏资源');pack=await collect(await transfer('pck',true),'pck')
+ }
+ await engine.preloadFile(pack,'index.pck');
+}
+const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+async function start(opts){
+ config=opts;
+ meter.max=config.fileSizes['index.wasm']+config.fileSizes['index.pck'];
+ meter.value=0;
+ if(!window.WebAssembly||!window.WebGL2RenderingContext||!window.fetch||!window.ReadableStream||!window.BigInt64Array){
+  throw new Error('需要支持 WebGL 2 和 WebAssembly 的浏览器。请尝试更新 iOS 后在 Safari 中打开。')
+ }
+ report('正在连接渡口');
+ await Promise.all([script('touch.js?v=aa0421d393'),script('index.js?v=aa0421d393')]);
+ if(typeof Engine!=='function'||typeof window.tyTouch!=='boolean')throw new Error('浏览器未能读取启动脚本。');
+ const missing=Engine.getMissingFeatures({threads:false});
+ if(missing.length)throw new Error('此浏览器无法启动 3D 画面。'+missing.join(' '));
+ config.onExit=()=>{if(finished)message('tingyuan-exit');else failure(new Error('引擎在启动时退出，请尝试兼容启动。'))};
+ const game=new Engine(config);
+ report('加载引擎');
+ await game.init(config.executable);
+ if(failed)return;
+ report('读取游戏资源');
+ await loadPack(game);
+ if(failed)return;
+ report('绘制渡口');
+ await frame();await frame();
+ await game.start({args:['--main-pack','index.pck'].concat(config.args||[])});
+ if(window.tyTouch){
+  while(!failed&&!document.querySelector('#touch[data-mode=menu]'))await frame()
+ }
+ await frame();await frame();await frame();
+ if(failed)return;
+ finished=true;clearInterval(hintTimer);status.remove();message('ty-running')
+}
+window.tyStart=cfg=>start(cfg).catch(failure);
+})();
+</script>
+<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":24790060,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+window.tyStart(GODOT_CONFIG);
+</script>
+</body></html>
