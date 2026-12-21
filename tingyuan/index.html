@@ -62,6 +62,9 @@ main{width:94%;padding-top:0}header{height:41px;margin-bottom:0}#cover{aspect-ra
 #framewait[hidden]{display:none!important}
 #framewait{position:absolute;inset:0 0 40px;z-index:7;display:flex;gap:15px;align-items:center;justify-content:center;background:#06171b;color:#edcd95}
 #retryframe{border:1px solid #cb944e;padding:10px 12px;border-radius:5px}
+#pilot{flex-wrap:wrap}#pilot #advice{flex:1 1 200px}
+#mobileQuality[hidden]{display:none}
+@media(max-width:680px){#pilot .switch button{padding:6px 11px}#pilot #advice{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -70,14 +73,15 @@ main{width:94%;padding-top:0}header{height:41px;margin-bottom:0}#cover{aspect-ra
 <small class="version">民 俗 心 理 恐 怖 <b class="vline"></b> 双端试玩 · 0.19</small>
 <nav><a href="TingYuan-19-Win64.zip" download>下载 Windows 版</a><a class="feedback" href="https://github.com/VioletGo9133/VioletGo319.github.io/issues/new" target="_blank" rel="noopener noreferrer">反馈建议 ↗</a></nav></header>
 <section id="cover" aria-label="河上夜渡"><img alt="听渊，闻声归墟。月下孤舟，一盏渡灯。" src="index.png">
-<div class="entry"><button id="play"><span>▶</span>开始试玩</button><p id="hint">手机 / 电脑　·　约 34 MB　·　含突脸惊吓</p></div></section>
+<div class="entry"><button id="play"><span>▶</span>开始试玩</button><p id="hint">手机 / 电脑　·　约 32 MB　·　含突脸惊吓</p></div></section>
 <section id="pilot">
 <div class="switch" role="group" aria-label="选择操作方式"><button id="pad" aria-pressed="false">触屏</button><button id="keys" aria-pressed="false">键鼠</button></div>
+<div id="mobileQuality" hidden class="switch" role="group" aria-label="手机画质"><button id="lite" aria-pressed="true">流畅</button><button id="fine" aria-pressed="false">标准</button></div>
 <p id="advice" aria-live="polite"></p>
 </section>
 <div class="row phone"><span><kbd>左摇杆</kbd>移动</span><span><kbd>右侧拖动</kbd>看向四周</span><span><kbd>跑</kbd>切换奔跑</span><span><kbd>交互</kbd>拾取 / 对话</span><span><kbd>捂耳</kbd>长按</span><span><kbd>···</kbd>背包与异闻</span></div>
 <div class="row computer"><span><kbd>WASD</kbd>移动</span><span><kbd>Shift</kbd>奔跑</span><span><kbd>E</kbd>交互 / 长按跳过</span><span><kbd>F</kbd>手电</span><span><kbd>Q</kbd>捂耳</span><span><kbd>N</kbd>记忆之书</span><span><kbd>M</kbd>地图</span><span><kbd>P</kbd>暂停</span></div>
-<footer><div><p class="note"><strong>入洞前请留意</strong>　含鬼魂突脸与骷髅。可在游戏设置中开启「减弱惊吓与扭曲」。加载中断时可点「兼容重试」。首次渡船和靠岸需要准备场景。旧浏览器可能需要下载约 64 MB。</p>
+<footer><div><p class="note"><strong>入洞前请留意</strong>　含鬼魂突脸与骷髅。可在游戏设置中开启「减弱惊吓与扭曲」。手机默认使用流畅兼容模式，启程后按需加载章节。首次靠岸会准备场景。下载中断可重试，旧浏览器首次下载量会更大。</p>
 <p class="note">进度只保存在当前设备的浏览器。清除网站数据可能丢失进度，与 Windows 版不互通。欢迎通过「反馈建议」告诉我们哪里卡关、哪里最让你紧张。提交需登录 GitHub，内容公开。</p></div>
 <nav><a href="GODOT_LICENSES.txt" target="_blank" rel="noopener">引擎许可</a><a href="OFL.txt" target="_blank" rel="noopener">字体许可</a></nav></footer>
 </main>
@@ -90,15 +94,21 @@ issue.searchParams.set("title","[听渊 0.19] 试玩反馈 · ");
 issue.searchParams.set("body",["试玩平台（手机触屏 / 电脑键鼠 / Windows）、机型及浏览器：","章节、地点或操作：","最有印象的瞬间：","哪里让你困惑，或遇到什么问题？","希望怎么改？","", "如果是故障，欢迎附上复现步骤和截图。请勿提交个人信息或存档。"].join(String.fromCharCode(10)));
 document.querySelectorAll('.feedback').forEach(a=>a.href=issue.href);
 let touch=matchMedia('(pointer:coarse)').matches||(!matchMedia('(pointer:fine)').matches&&navigator.maxTouchPoints>0);
+const query=new URLSearchParams(location.search);
+let lite=query.get('lite')!=='0' && query.get('safe')!=='0';
 const select=value=>{
  touch=value;document.body.classList.toggle('hand',touch);
  $('#pad').setAttribute('aria-pressed',String(touch));$('#keys').setAttribute('aria-pressed',String(!touch));
- $('#advice').textContent=touch?'横屏游玩。机关会自动换成方向和确认按钮。':'进入关卡后，单击画面控制视角。Esc 释放鼠标，P 暂停。';
+ $('#mobileQuality').hidden=!touch;
+ $('#lite').setAttribute('aria-pressed',String(lite));$('#fine').setAttribute('aria-pressed',String(!lite));
+ $('#hint').textContent=(touch&&lite?'首载约 14 MB':'约 32 MB')+' · 含突脸惊吓';
+ $('#advice').textContent=touch?(lite?'低画质兼容 · 横屏游玩，按需加载章节。':'标准画质 · 横屏游玩，一次加载全部章节。'):'进入关卡后，单击画面控制视角。Esc 释放鼠标，P 暂停。';
  $('#tools span').textContent=touch?'左手移动 · 右手转向 · 点「···」用药':'单击画面控制视角　·　Esc 释放鼠标　·　P 暂停';
 };
+$('#lite').onclick=()=>{lite=true;select(true)};$('#fine').onclick=()=>{lite=false;select(true)};
 select(touch);$('#pad').onclick=()=>select(true);$('#keys').onclick=()=>select(false);
 let launched=false;
-$('#retryframe').onclick=()=>{frame.src='play.html?v=5b4c4a5184&touch='+(touch?1:0)+'&safe=1&retry='+Date.now()};
+$('#retryframe').onclick=()=>{frame.src='play.html?v=64039fb2e4&touch='+(touch?1:0)+'&safe=1&retry='+Date.now()};
 window.addEventListener('message',e=>{
  if(e.origin===location.origin&&e.source===frame.contentWindow&&['ty-loader','ty-running'].includes(e.data))$('#framewait').hidden=true
 });
@@ -107,7 +117,7 @@ function launch(){
  if(launched||stage.hidden||touch&&!landscape.matches)return;
  launched=true;
  $('#framewait').hidden=false;
- frame.src='play.html?v=5b4c4a5184&touch='+(touch?1:0)+(new URLSearchParams(location.search).get('safe')==='1'?'&safe=1':'');
+ frame.src='play.html?v=64039fb2e4&touch='+(touch?1:0)+(touch?(lite?'&safe=1&lite=1':'&safe=0&lite=0'):(query.get('safe')==='1'?'&safe=1':''));
  frame.focus();
 }
 landscape.addEventListener('change',()=>{launch();if(frame.contentWindow&&touch&&!landscape.matches)frame.contentWindow.postMessage('ty-rotate',location.origin)});
