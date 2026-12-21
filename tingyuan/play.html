@@ -64,7 +64,7 @@ body {
     <div id="actions" hidden><button id="retry">兼容重试</button><button id="leave">返回试玩页</button></div>
   </div>
 </div>
-<link rel="stylesheet" href="touch.css?v=aa0421d393">
+<link rel="stylesheet" href="touch.css?v=5b4c4a5184">
 <script>
 /* Single-threaded Godot 4.7 launch. Keep this inline so the failure UI also
    works if a script or a stream fails before the engine becomes available. */
@@ -192,7 +192,7 @@ async function start(opts){
   throw new Error('需要支持 WebGL 2 和 WebAssembly 的浏览器。请尝试更新 iOS 后在 Safari 中打开。')
  }
  report('正在连接渡口');
- await Promise.all([script('touch.js?v=aa0421d393'),script('index.js?v=aa0421d393')]);
+ await Promise.all([script('touch.js?v=5b4c4a5184'),script('index.js?v=5b4c4a5184')]);
  if(typeof Engine!=='function'||typeof window.tyTouch!=='boolean')throw new Error('浏览器未能读取启动脚本。');
  const missing=Engine.getMissingFeatures({threads:false});
  if(missing.length)throw new Error('此浏览器无法启动 3D 画面。'+missing.join(' '));

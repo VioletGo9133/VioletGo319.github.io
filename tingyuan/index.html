@@ -98,7 +98,7 @@ const select=value=>{
 };
 select(touch);$('#pad').onclick=()=>select(true);$('#keys').onclick=()=>select(false);
 let launched=false;
-$('#retryframe').onclick=()=>{frame.src='play.html?v=aa0421d393&touch='+(touch?1:0)+'&safe=1&retry='+Date.now()};
+$('#retryframe').onclick=()=>{frame.src='play.html?v=5b4c4a5184&touch='+(touch?1:0)+'&safe=1&retry='+Date.now()};
 window.addEventListener('message',e=>{
  if(e.origin===location.origin&&e.source===frame.contentWindow&&['ty-loader','ty-running'].includes(e.data))$('#framewait').hidden=true
 });
@@ -107,7 +107,7 @@ function launch(){
  if(launched||stage.hidden||touch&&!landscape.matches)return;
  launched=true;
  $('#framewait').hidden=false;
- frame.src='play.html?v=aa0421d393&touch='+(touch?1:0)+(new URLSearchParams(location.search).get('safe')==='1'?'&safe=1':'');
+ frame.src='play.html?v=5b4c4a5184&touch='+(touch?1:0)+(new URLSearchParams(location.search).get('safe')==='1'?'&safe=1':'');
  frame.focus();
 }
 landscape.addEventListener('change',()=>{launch();if(frame.contentWindow&&touch&&!landscape.matches)frame.contentWindow.postMessage('ty-rotate',location.origin)});
