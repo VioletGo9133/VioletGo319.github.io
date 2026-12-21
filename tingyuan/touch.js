@@ -32,7 +32,7 @@ window.tyPoll=()=>{
  const packet=queue.join(';');queue.length=0;return packet;
 };
 const key=(code,label,cls='')=>'<button type="button" data-key="'+code+'" class="'+cls+'">'+label+'</button>';
-const pause=key('ESC','Ⅱ','pause');
+const pause=key('ESC','暂停','pause');
 const back=key('ESC','返回','back');
 const arrow=()=>'<div id="cross">'+key('W','▲')+key('A','◀')+key('S','▼')+key('D','▶')+'</div>';
 const group=(place,items)=>'<div class="'+place+'">'+items.map(x=>key(...x)).join('')+'</div>';
@@ -45,17 +45,17 @@ function draw(next){
  case 'menu':case 'loading':break;
  case 'wait':html=pause;break;
  case 'back':html=back;break;
- case 'map':html=back+key('TAB','切页','tab');break;
+ case 'map':html=back+key('TAB','翻页','tab');break;
  case 'movie':html=pause+key('E','长按跳过','skip');break;
  case 'walk':
   html='<div id="aim"></div><div id="stick"><i id="knob"></i></div>'+
    '<div id="hot"></div><div id="walkkeys">'+
    key('E','交互','use')+key('F','灯','lamp')+key('Q','捂耳','ears')+
-   '<button id="run">跑</button></div><div id="tray">'+pause+key('M','地图')+key('N','记忆')+
-   '<button id="more">···</button></div>'+
-   group('satchel',[['I','信簿'],['B','药囊'],['H','采草'],['G','药匣'],['1','药一'],['2','药二'],['3','药三'],['T','异闻'],['J','答一'],['K','答二'],['L','答三']]);
+   '<button id="run" aria-label="切换走跑">跑</button></div><div id="tray">'+pause+key('M','地图')+key('N','记忆')+
+   '<button id="more" aria-label="药囊和异闻">···</button></div>'+
+   group('satchel',[['I','信簿'],['B','药囊'],['H','采草'],['G','药匣'],['1','安神散'],['2','辟瘴丸'],['3','驱祟香'],['T','异闻'],['J','答甲'],['K','答乙'],['L','答丙']]);
   break;
- case 'cliff':html=pause+arrow()+group('choices',[['F','撤回'],['E','抓 / 放','gold']]);break;
+ case 'cliff':html=pause+arrow()+group('choices',[['F','撤回'],['E','抓放','gold']]);break;
  case 'puzzle':html=arrow()+group('choices',[['Q','提示'],['R','重置'],['F','离开'],['E','确认','gold']])+pause;break;
  case 'letter':case 'book':case 'debate':
   html=arrow()+group('choices',[[mode==='letter'?'I':'N','合上'],['Q',mode==='debate'?'来源':'提示'],['R','重读'],['E','确认','gold']]);

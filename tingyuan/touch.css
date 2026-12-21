@@ -59,3 +59,32 @@
  #touch #hot button{padding-inline:5px;min-width:37px}
 }
 @media(max-height:350px){.rows{top:auto;bottom:calc(var(--low) + 2 * var(--b) + 14px)}}
+
+/* Ferry keys */
+#touch{--cut:polygon(0 7px,7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px));--tablet:polygon(11% 0,89% 0,100% 15%,100% 85%,89% 100%,11% 100%,0 85%,0 15%);font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-weight:600}
+#touch #tray button,#touch #hot button,#touch .choices button,#touch .rows button,#touch .satchel button,#touch #cross button{position:relative}
+#touch button,#touch .use,#touch .gold,#touch button.down{isolation:isolate;border:0;color:#f8e6bf;background:none;box-shadow:none;border-radius:0;--key:#0a2022ec;--line:#bc9f6cd6;--shape:var(--cut);text-shadow:0 1px 1px #030e0f}
+#touch button:before,#touch button:after{content:"";position:absolute;pointer-events:none;inset:0;background:var(--line);z-index:-2;clip-path:var(--shape)}
+#touch button:after{inset:1px;z-index:-1;background:linear-gradient(#a7dac312,transparent 58%),var(--key);box-shadow:inset 0 0 0 3px #02111466,inset 0 0 0 4px #e1bc761f}
+#touch #tray button{--shape:polygon(0 0,100% 0,100% 83%,87% 100%,13% 100%,0 83%);font-size:.97em}
+#touch #tray{gap:5px}
+#touch #tray .pause{--key:#461c19ed;--line:#d79969}
+#touch .satchel{border-radius:1px;background:#041517f7;border:1px solid #be9965;box-shadow:0 5px 17px #0008,inset 0 0 0 4px #061315,inset 0 0 0 5px #bca07159}
+#touch .satchel button{min-width:4em;padding:0 6px}
+#touch .satchel [data-key="1"],#touch .satchel [data-key="2"],#touch .satchel [data-key="3"]{--key:#194237;--line:#aed9bf;color:#f0eee0}
+#touch #cross button{--shape:var(--tablet);font-size:1.12em}
+#touch .choices button{min-width:calc(var(--b)*1.18)}
+#touch #walkkeys button{--shape:polygon(22% 0,78% 0,100% 22%,100% 78%,78% 100%,22% 100%,0 78%,0 22%);--line:#d8bd83dc}
+#touch #walkkeys .use,#touch button.gold{--key:#7f2e1bef;--line:#f3cf89;color:#fff1ce}
+#touch #walkkeys .use{--shape:polygon(28% 0,72% 0,82% 9%,91% 9%,91% 18%,100% 28%,100% 72%,91% 82%,91% 91%,82% 91%,72% 100%,28% 100%,18% 91%,9% 91%,9% 82%,0 72%,0 28%,9% 18%,9% 9%,18% 9%);letter-spacing:.03em}
+#touch #walkkeys .use:after{inset:2px;box-shadow:inset 0 0 0 4px #511912aa,inset 0 0 0 5px #edc78680}
+#touch #walkkeys .lamp{--key:#4f3720eb}
+#touch #walkkeys .ears{--key:#173c3cde;padding-inline:0}
+#touch #walkkeys button.down,#touch button.down,#touch #tray button.down,#touch .satchel button.down,#touch button:active{--key:#f1d399;--line:#fff5dc;color:#20160e;text-shadow:none}
+#touch button.down:after{box-shadow:inset 0 0 0 3px #a56c37}
+#touch #stick{border:1px solid #edcf8da8;box-shadow:inset 0 0 0 4px #091e21bb,inset 0 0 0 5px #daac675c;background:radial-gradient(circle,#0b26287d 0 44%,#c8ac765e 45% 45.5%,#0b26287d 46% 63%,#122421b0 64%)}
+#touch #knob{background:radial-gradient(circle,#8e3522 0 32%,#ecc181 33% 38%,#68261e 39% 53%,#b47f49 55%,#42281e 65%);border:1px solid #ffe9b4;position:relative;box-shadow:0 2px 7px #0008}
+#knob:before{content:"";position:absolute;inset:38%;background:#f4ca87;transform:rotate(45deg)}
+@media(max-height:315px),(max-width:625px){#touch #tray button{padding-inline:5px;font-size:14px}#touch .satchel button{min-width:3.75em}#touch .satchel{gap:5px;padding:8px}}
+
+#touch #tray .pause{inset:auto}

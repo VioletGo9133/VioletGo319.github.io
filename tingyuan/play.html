@@ -46,6 +46,28 @@ body {
 #journeyIssue{font-size:14px;color:#c6d6cc;overflow-wrap:anywhere}
 #journeyRetry{padding:8px 18px;border:none;background:#eac589;border-radius:5px;margin-top:12px;font:inherit;color:#071919}
 </style>
+<style id="landing-progress">
+:root{--cut:polygon(0 9px,9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px))}
+#status{overflow:hidden;background:radial-gradient(ellipse at 50% 37%,#153034,#061317 73%)}
+#status-splash{position:absolute;display:block;width:min(100vw,196vh);height:auto;top:42%;left:50%;transform:translate(-50%,-45%);clip-path:inset(0 0 17% 0);-webkit-mask-image:linear-gradient(#000 67%,transparent 83%);mask-image:linear-gradient(#000 67%,transparent 83%)}
+#panel,#lost,#journey section{color:#fee4b6;font:500 clamp(16px,2.5vh,21px)/1.55 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.08em;background:#07191bf5;clip-path:var(--cut);border-radius:0;border:1px solid #b09761;box-shadow:inset 0 0 0 4px #041417,inset 0 0 0 5px #b49c6745;box-sizing:border-box;max-height:92vh;overflow:auto}
+#panel{bottom:5vh;width:min(520px,84vw);padding:15px 30px 19px}
+#journey section{padding:24px 26px}
+#caption:before,#journeyTitle:before{content:"";display:inline-block;width:12px;height:12px;margin-right:14px;vertical-align:1px;background:#8f3626;border:1px solid #ebc384;box-shadow:inset 0 0 0 3px #8f3626,inset 0 0 0 4px #ffeac0;border-radius:0;transform:rotate(45deg);animation:lantern-pulse 2.2s ease-in-out infinite}
+@keyframes lantern-pulse{50%{opacity:.5}}
+#journeyProgress,#status-progress{display:block;appearance:none;-webkit-appearance:none;width:100%;height:7px;border:none;border-radius:0;background:#29413f;margin:12px auto 0;accent-color:#d6ac68}
+progress::-webkit-progress-bar{background:#29413f}
+progress::-webkit-progress-value{background:linear-gradient(90deg,#a25234,#eac486 92%,#fff1bb)}
+progress::-moz-progress-bar{background:#eac486}
+#journeyIssue,#status-notice{font-size:15px;letter-spacing:0;color:#f0e2cf}
+#journeyIssue:not(:empty){margin-top:12px}
+#panel button,#lost button,#journeyRetry{clip-path:var(--cut);min-height:43px;padding:9px 19px;border:0;border-radius:0;font-size:16px;font-weight:600;color:#0e1c1b;background:linear-gradient(135deg,#fbe0aa,#c69856)}
+#panel #leave{color:#ffebc8;background:#304743}
+#panel button:active,#lost button:active,#journeyRetry:active{color:#fff6dd;background:#933525}
+#panel button:focus-visible,#lost button:focus-visible,#journeyRetry:focus-visible{box-shadow:inset 0 0 0 4px #bb512c}
+@media(max-height:520px){#panel{bottom:4vh;padding:9px 24px 13px;width:min(385px,84vw)}#panel progress{margin-top:7px}#journey section{padding:14px 22px}}
+@media(prefers-reduced-motion:reduce){#caption:before,#journeyTitle:before{animation:none}}
+</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
@@ -56,21 +78,21 @@ body {
 		</canvas>
 
 		<noscript>
-			Your browser does not support JavaScript.
+			请先在浏览器里打开 JavaScript。
 		</noscript>
 
-		<div id="lost" hidden>画面已中断。请返回试玩页后兼容启动。<button onclick="location.reload()">重新载入</button></div>
-<div id="journey" hidden><section role="status"><div id="journeyTitle"></div><progress id="journeyProgress"></progress><div id="journeyIssue"></div><button id="journeyRetry" hidden>重新下载</button></section></div>
+		<div id="lost" hidden>画面中断了。请重新载入游戏。<button onclick="location.reload()">重新载入</button></div>
+<div id="journey" hidden><section role="status"><div id="journeyTitle"></div><progress id="journeyProgress" aria-label="章节下载进度"></progress><div id="journeyIssue"></div><button id="journeyRetry" hidden>重新下载</button></section></div>
 <div id="status">
   <img id="status-splash" class="fullsize--true use-filter--true" src="index.png" alt="">
   <div id="panel" role="status" aria-live="polite">
     <div id="caption">正在准备渡船</div>
-    <progress id="status-progress"></progress>
+    <progress id="status-progress" aria-label="游戏载入进度"></progress>
     <div id="status-notice"></div>
     <div id="actions" hidden><button id="retry">兼容重试</button><button id="leave">返回试玩页</button></div>
   </div>
 </div>
-<link rel="stylesheet" href="touch.css?v=1935654182">
+<link rel="stylesheet" href="touch.css?v=68bcad4f4b">
 <script>
 /* Single-threaded Godot 4.7 launch. Keep this inline so the failure UI also
    works if a script or a stream fails before the engine becomes available. */
@@ -82,7 +104,7 @@ const phone=query.has('touch')?query.get('touch')==='1':matchMedia('(pointer:coa
 const lite=phone&&query.get('lite')!=='0'&&query.get('safe')!=='0';
 const safe=lite||query.get('safe')==='1';
 window.tyLite=lite;
-const parts=[{"url":"lite-0.pck","size":4363540,"digest":"84ee66e78fedc7cb8aa75f162a938945492555fd0463f441fe0a6ddaeac88549","compressed":"e7c62d32a726"},{"url":"lite-1.pck","size":5092644,"digest":"96aa1b5eea8717e439463b0dc7613d62d4f97149c93f586caacc629c29c798c1"},{"url":"lite-2.pck","size":113216,"digest":"a88965037c9ff86b388480d0a1bac210f49c16ef1c9d57785d97342155a35f5b"},{"url":"lite-3.pck","size":147752,"digest":"9e6c1d54945afd3f30ec5537a6f3731b1eafbbbfd82cb9967eef03b4d3b50fcd"},{"url":"lite-4.pck","size":121548,"digest":"9da2d7f6645cf908baef739742e5071cabf4384b6d8526305415556596d90bf3"},{"url":"lite-5.pck","size":122440,"digest":"d7ddc34f1cd14273b95cd12637c1333d1dadb2dd25d3d63e1d569869408374b9"},{"url":"lite-6.pck","size":3764108,"digest":"71634e21258122aa6ef0e4b96870bb2dfaab8bdcf313f2fe5bf234d1bb128c17"}];
+const parts=[{"url":"lite-0.pck","size":4446300,"digest":"7f568ba791726404f33397948959c72d643e419e05f9983f10fa0a1a192ac895","compressed":"c5b436e9f67f"},{"url":"lite-1.pck","size":5092644,"digest":"96aa1b5eea8717e439463b0dc7613d62d4f97149c93f586caacc629c29c798c1"},{"url":"lite-2.pck","size":113216,"digest":"a88965037c9ff86b388480d0a1bac210f49c16ef1c9d57785d97342155a35f5b"},{"url":"lite-3.pck","size":147752,"digest":"9e6c1d54945afd3f30ec5537a6f3731b1eafbbbfd82cb9967eef03b4d3b50fcd"},{"url":"lite-4.pck","size":121548,"digest":"9da2d7f6645cf908baef739742e5071cabf4384b6d8526305415556596d90bf3"},{"url":"lite-5.pck","size":122456,"digest":"0c6d81ba0bb9bf100e591b4b2d56a3dcbb7d48f4f5484652122b81e2056d31c9"},{"url":"lite-6.pck","size":3764108,"digest":"71634e21258122aa6ef0e4b96870bb2dfaab8bdcf313f2fe5bf234d1bb128c17"}];
 const ios=/iPhone|iPod|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 window.tyApple=ios || (navigator.vendor==='Apple Computer, Inc.' && /Safari/.test(navigator.userAgent));
 window.tySafe=safe;
@@ -100,13 +122,13 @@ window.tyWorldRatio=()=>{
 let finished=false,failed=false,last=Date.now(),stage='准备启动',hintTimer;
 const received={wasm:0,pck:0};
 let config=null;
-const files={wasm:'aa99db51153b',pck:lite?parts[0].compressed:'ee67826e1cef'};
+const files={wasm:'aa99db51153b',pck:lite?parts[0].compressed:'feb058cc2e7d'};
 function report(message){if(failed)return;stage=message;caption.textContent=message;last=Date.now()}
 function failure(err){
  if(failed||finished)return;
  failed=true;clearInterval(hintTimer);
  console.error('Tingyuan launch failed',stage,err);
- caption.textContent='启动未完成 · '+stage.split(' · ')[0];
+ caption.textContent='启动中断 · '+stage.split(' · ')[0];
  notice.textContent=(err&&err.message||String(err)).slice(0,175);
  meter.hidden=true;
  $('actions').hidden=false;
@@ -117,19 +139,19 @@ message('ty-loader');
 $('retry').onclick=()=>{const url=new URL(location.href);url.searchParams.set('safe','1');url.searchParams.set('lite','1');url.searchParams.set('retry',String(Date.now()));location.replace(url.href)};
 $('leave').onclick=()=>{if(window===parent)location.href='./';else message('tingyuan-exit')};
 $('canvas').addEventListener('webglcontextlost',e=>{
- if(!finished)failure(new Error('图形内存不足或渲染中断，请点兼容重试。'));
+ if(!finished)failure(new Error('画面中断了，可能是可用内存不够。请点「兼容重试」。'));
  else {document.getElementById('lost').hidden=false;}
 });
 window.addEventListener('error',e=>{if(!finished&&e.message)failure(new Error(e.message))});
 window.addEventListener('unhandledrejection',e=>{if(!finished)failure(e.reason||new Error('浏览器初始化未完成。'))});
 hintTimer=setInterval(()=>{
  if(finished||failed)return;
- if(Date.now()-last>18000){notice.textContent='如果画面没有变化，可以尝试兼容启动。';$('actions').hidden=false}
+ if(Date.now()-last>18000){notice.textContent='如果进度一直没动，点「兼容重试」再试一次。';$('actions').hidden=false}
 },1500);
 function script(src){
  return new Promise((resolve,reject)=>{
   const node=document.createElement('script');node.src=src;
-  node.onload=resolve;node.onerror=()=>reject(new Error('启动脚本没有下载成功，请检查网络后重试。'));
+  node.onload=resolve;node.onerror=()=>reject(new Error('启动文件没能下载完。请检查网络，再试一次。'));
   document.head.appendChild(node)
  });
 }
@@ -139,7 +161,7 @@ function track(kind,n){
  received[kind]=Math.min(n,expected);
  const ratio=(received.wasm+received.pck)/meter.max;
  const percent=Math.floor(100*(lite?ratio:received[kind]/expected));
- const text=(lite?'加载流畅版':label(kind))+' · '+percent+'%';
+ const text=(lite?'正在载入流畅版':label(kind))+' · '+percent+'%';
  if(!failed&&caption.textContent!==text)report(text);
  last=Date.now();
  meter.value=ratio;
@@ -169,7 +191,7 @@ async function transfer(kind,plain){
     if(part.done){
      if(offset!==expected)throw new Error('资源下载不完整。');
      track(kind,offset);
-     if(kind==='wasm'&&(!lite||received.pck===config.fileSizes['index.pck']))report('初始化引擎');
+     if(kind==='wasm'&&(!lite||received.pck===config.fileSizes['index.pck']))report('正在启动引擎');
      sink.close();return;
     }
     offset+=part.value.byteLength;
@@ -237,7 +259,7 @@ function chapterLoader(game) {
   }catch(e){
    ctrl.abort();
    if(!again){state.bytes=0;return download(id,state,true)}
-   state.error='资源读取失败（'+String(e.message||e).slice(0,55)+'）。检查网络后重试。';
+   state.error='这段水路没能载入（'+String(e.message||e).slice(0,55)+'）。检查网络后重试。';
   }
   refresh(id)
  }
@@ -250,7 +272,7 @@ function chapterLoader(game) {
  window.tyWant=id=>want(id);
  window.tyNeed=id=>{active=id;want(id);if(!entries.get(id).ready)refresh(id)};
  window.tyAvailable=id=>entries.get(id)?.ready===true;
- window.tyInvalid=id=>{entries.set(id,{bytes:0,ready:false,error:'无法载入这段水路，请重新下载。'});refresh(id)};
+ window.tyInvalid=id=>{entries.set(id,{bytes:0,ready:false,error:'这一章没能打开，请重新下载。'});refresh(id)};
  window.tyResume=()=>{active=0;pane.hidden=true};
 }
 async function loadPack(engine){
@@ -272,11 +294,11 @@ async function start(opts){
   throw new Error('需要支持 WebGL 2 和 WebAssembly 的浏览器。请尝试更新 iOS 后在 Safari 中打开。')
  }
  report('正在连接渡口');
- await Promise.all([script('touch.js?v=1935654182'),script('index.js?v=1935654182')]);
+ await Promise.all([script('touch.js?v=68bcad4f4b'),script('index.js?v=68bcad4f4b')]);
  if(typeof Engine!=='function'||typeof window.tyTouch!=='boolean')throw new Error('浏览器未能读取启动脚本。');
  const missing=Engine.getMissingFeatures({threads:false});
  if(missing.length)throw new Error('此浏览器无法启动 3D 画面。'+missing.join(' '));
- config.onExit=()=>{if(finished)message('tingyuan-exit');else failure(new Error('引擎在启动时退出，请尝试兼容启动。'))};
+ config.onExit=()=>{if(finished)message('tingyuan-exit');else failure(new Error('游戏没能启动。请点「兼容重试」。'))};
  const game=new Engine(config);
  report('加载引擎');
  if(lite){
@@ -290,7 +312,7 @@ async function start(opts){
   await loadPack(game)
  }
  if(failed)return;
- report('绘制渡口');
+ report('正在布置渡口');
  await frame();await frame();
  await game.start({args:['--main-pack','index.pck'].concat(config.args||[])});
  if(window.tyTouch){
@@ -304,7 +326,7 @@ window.tyStart=cfg=>start(cfg).catch(failure);
 })();
 </script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":22490840,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":28878708,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 window.tyStart(GODOT_CONFIG);
 </script>
 </body></html>
