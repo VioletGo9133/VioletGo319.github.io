@@ -92,7 +92,7 @@ body {
 		
 #status{background:#041216}
 #status-progress{width:min(470px,74vw);height:6px;accent-color:#dfb56f;bottom:11%;color:#dfb56f}
-#caption{position:absolute;bottom:calc(11% + 16px);letter-spacing:.1em;padding:8px 20px;background:rgba(4,17,19,.89);border-radius:3px;text-align:center;color:#f1d8a1;font:16px "Microsoft YaHei",sans-serif}
+#caption{position:absolute;bottom:calc(11% + 16px);letter-spacing:.1em;padding:8px 20px;background:rgba(4,17,19,.89);border-radius:3px;text-align:center;color:#f1d8a1;font:clamp(16px,3vw,19px) "Microsoft YaHei",sans-serif}
 #status-notice{background:#231d19;border:1px solid #997050;z-index:3}
 </style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
@@ -114,15 +114,16 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
-		<link rel="stylesheet" href="touch.css?v=234b37a909">
-        <script src="touch.js?v=234b37a909"></script>
+		<link rel="stylesheet" href="touch.css?v=da6eb64689">
+        <script src="touch.js?v=da6eb64689"></script>
         <script>
         window.tyFetch=async file=>{
           const kind=String(file).split('.').pop();
           if(!['pck','wasm'].includes(kind))return fetch(file);
+          const version=kind==='wasm'?'aa99db51153b':'83a84a753c89';
           if(typeof DecompressionStream!=='undefined'){
             try{
-              const r=await fetch('stream-'+kind+'.bin?v=234b37a909');
+              const r=await fetch('stream-'+kind+'.bin?v='+version,{cache:'force-cache'});
               if(r.ok && r.body){
                 return new Response(r.body.pipeThrough(new DecompressionStream('gzip')),{
                  headers:{'Content-Type':kind==='wasm'?'application/wasm':'application/octet-stream'}
@@ -130,12 +131,12 @@ body {
               }
             }catch{}
           }
-          return fetch(file+'?v=234b37a909');
+          return fetch(file+'?v='+version,{cache:'force-cache'});
         };
         </script>
-        <script src="index.js?v=234b37a909"></script>
+        <script src="index.js?v=da6eb64689"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":28889132,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":24789148,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 GODOT_CONFIG.onExit=()=>window.parent.postMessage("tingyuan-exit",location.origin);
 const engine = new Engine(GODOT_CONFIG);

@@ -43,6 +43,22 @@ main{width:94%;padding-top:0}header{height:41px;margin-bottom:0}#cover{aspect-ra
 #cover img{height:100%;object-fit:cover;object-position:50% 45%}
 .entry{bottom:8%;left:3%;width:35%}#play{font-size:16px;padding:.47em 1.6em}.entry p{font-size:11px;letter-spacing:0}#pilot{margin-top:10px;font-size:13px}.row{padding-top:13px}
 }
+.hand #tools,.hand #tools a,.hand #tools button{font-size:14px}
+.hand #tools span{font-size:13px}
+.hand #play{font-size:clamp(18px,2.55vw,24px)}
+.hand #pilot,.hand .row span,.hand .note{font-size:15px}
+.hand #advice,.hand .entry p{font-size:14px}
+@media(orientation:landscape) and (max-height:490px){.hand #cover{height:calc(100svh - 98px);min-height:236px}
+.hand #cover img{object-position:center 53%}
+.hand .entry{width:38%;bottom:3.6%}.hand .entry p{font-size:12px;margin-top:11px}
+.hand #play{padding:.41em 1.48em;font-size:clamp(18px,2.3vw,21px)}}
+@media(max-width:375px){.hand #advice,.hand .entry p{font-size:13px}.hand header nav{gap:6px}}
+@media(orientation:landscape) and (max-height:490px) and (min-aspect-ratio:23/10){
+.hand #cover{min-height:31vw}.hand #cover img{object-position:center 57%}
+}
+@media(orientation:landscape) and (max-width:640px) {
+.hand #cover{padding-bottom:0}.hand #cover:before{background:linear-gradient(transparent 63%,#031216da 98%)}.hand #cover img{position:absolute}.hand .entry{width:43%}.hand .entry p{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -51,14 +67,14 @@ main{width:94%;padding-top:0}header{height:41px;margin-bottom:0}#cover{aspect-ra
 <small class="version">民 俗 心 理 恐 怖 <b class="vline"></b> 双端试玩 · 0.19</small>
 <nav><a href="TingYuan-19-Win64.zip" download>下载 Windows 版</a><a class="feedback" href="https://github.com/VioletGo9133/VioletGo319.github.io/issues/new" target="_blank" rel="noopener noreferrer">反馈建议 ↗</a></nav></header>
 <section id="cover" aria-label="河上夜渡"><img alt="听渊，闻声归墟。月下孤舟，一盏渡灯。" src="index.png">
-<div class="entry"><button id="play"><span>▶</span>开始试玩</button><p id="hint">手机 / 电脑　·　约 38 MB　·　含突脸惊吓</p></div></section>
+<div class="entry"><button id="play"><span>▶</span>开始试玩</button><p id="hint">手机 / 电脑　·　约 34 MB　·　含突脸惊吓</p></div></section>
 <section id="pilot">
 <div class="switch" role="group" aria-label="选择操作方式"><button id="pad" aria-pressed="false">触屏</button><button id="keys" aria-pressed="false">键鼠</button></div>
 <p id="advice" aria-live="polite"></p>
 </section>
 <div class="row phone"><span><kbd>左摇杆</kbd>移动</span><span><kbd>右侧拖动</kbd>看向四周</span><span><kbd>跑</kbd>切换奔跑</span><span><kbd>交互</kbd>拾取 / 对话</span><span><kbd>捂耳</kbd>长按</span><span><kbd>···</kbd>背包与异闻</span></div>
 <div class="row computer"><span><kbd>WASD</kbd>移动</span><span><kbd>Shift</kbd>奔跑</span><span><kbd>E</kbd>交互 / 长按跳过</span><span><kbd>F</kbd>手电</span><span><kbd>Q</kbd>捂耳</span><span><kbd>N</kbd>记忆之书</span><span><kbd>M</kbd>地图</span><span><kbd>P</kbd>暂停</span></div>
-<footer><div><p class="note"><strong>入洞前请留意</strong>　含鬼魂突脸与骷髅。可在游戏设置中开启「减弱惊吓与扭曲」。首次准备场景可能需要一些时间，靠岸时画面可能短暂停留。旧浏览器可能需要下载约 68 MB。</p>
+<footer><div><p class="note"><strong>入洞前请留意</strong>　含鬼魂突脸与骷髅。可在游戏设置中开启「减弱惊吓与扭曲」。首次准备场景可能需要一些时间，靠岸时画面可能短暂停留。旧浏览器可能需要下载约 64 MB。</p>
 <p class="note">进度只保存在当前设备的浏览器。清除网站数据可能丢失进度，与 Windows 版不互通。欢迎通过「反馈建议」告诉我们哪里卡关、哪里最让你紧张。提交需登录 GitHub，内容公开。</p></div>
 <nav><a href="GODOT_LICENSES.txt" target="_blank" rel="noopener">引擎许可</a><a href="OFL.txt" target="_blank" rel="noopener">字体许可</a></nav></footer>
 </main>
@@ -83,7 +99,7 @@ const landscape=matchMedia('(orientation:landscape)');
 function launch(){
  if(launched||stage.hidden||touch&&!landscape.matches)return;
  launched=true;
- frame.src='play.html?v=234b37a909&touch='+(touch?1:0);
+ frame.src='play.html?v=da6eb64689&touch='+(touch?1:0);
  frame.focus();
 }
 landscape.addEventListener('change',()=>{launch();if(frame.contentWindow&&touch&&!landscape.matches)frame.contentWindow.postMessage('ty-rotate',location.origin)});
