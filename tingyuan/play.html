@@ -92,7 +92,7 @@ progress::-moz-progress-bar{background:#eac486}
     <div id="actions" hidden><button id="retry">兼容重试</button><button id="leave">返回试玩页</button></div>
   </div>
 </div>
-<link rel="stylesheet" href="touch.css?v=178ced985d">
+<link rel="stylesheet" href="touch.css?v=fc76e0c6da">
 <script>
 /* Single-threaded Godot 4.7 launch. Keep this inline so the failure UI also
    works if a script or a stream fails before the engine becomes available. */
@@ -109,7 +109,7 @@ window.tyLite=lite;
 const sharp=lite&&!query.has('retry')&&query.get('sharp')==='1';
 const smallMemory=navigator.deviceMemory>0&&navigator.deviceMemory<=2;
 window.tyScenePreset=sharp?'sharp':lite&&!smallMemory&&!query.has('retry')?'flow':'default';
-const parts=[{"url":"lite-0.pck","size":4487392,"digest":"bfe8a5f398d28ac67dce2fa89cba75f003eb59d47c64f4d5cb154bb38756e85e","compressed":"f205a4d8f3f0"},{"url":"lite-1.pck","size":5092644,"digest":"96aa1b5eea8717e439463b0dc7613d62d4f97149c93f586caacc629c29c798c1"},{"url":"lite-2.pck","size":114256,"digest":"08531afac4711b5b1db236751fd0071826db65ca2911529af0e9d4682bde6cec"},{"url":"lite-3.pck","size":148872,"digest":"f4aa5d62e74e97f5daa85b14127c2095bcbae951ffffcbb5184559815ad80fb5"},{"url":"lite-4.pck","size":123116,"digest":"211ad1c40f982327f107bfc98ef9278f18e6fcafd8b0762a4ffdc9662c160169"},{"url":"lite-5.pck","size":125832,"digest":"30e71fdef55388c091fafadd02a18607129bf760ff99418d882a49736b7bc399"},{"url":"lite-6.pck","size":3765372,"digest":"3b3d7b0bc13dd8d2e2137040a18783f1b5702c9b270a488220f2078ebb875c66"}];
+const parts=[{"url":"lite-0.pck","size":4498624,"digest":"02d15006bba292992687844e5413ad10825b36d1bc9daab9b5d67069e47d4815","compressed":"680f68c0bbee"},{"url":"lite-1.pck","size":5092644,"digest":"96aa1b5eea8717e439463b0dc7613d62d4f97149c93f586caacc629c29c798c1"},{"url":"lite-2.pck","size":114832,"digest":"12f3e9beccbe3b16e570f399d384748061858611e2ce7fdcd9c92fa03c979c22"},{"url":"lite-3.pck","size":148984,"digest":"5dc1a9e58a0bd341d2c9f63bb05c8f4160cdea2099738f8e4b2c691d6fdfb7b1"},{"url":"lite-4.pck","size":123244,"digest":"22855c82a8df1f7c811eb6c5c57d39bf5e80c21e577034537d0d58a88d45c421"},{"url":"lite-5.pck","size":126104,"digest":"6adb299f769958d74b78b4e8b364da334ea8c5168f91bc6953dfcf6cea09e195"},{"url":"lite-6.pck","size":3765372,"digest":"3b3d7b0bc13dd8d2e2137040a18783f1b5702c9b270a488220f2078ebb875c66"}];
 const ios=/iPhone|iPod|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 window.tyApple=ios || (navigator.vendor==='Apple Computer, Inc.' && /Safari/.test(navigator.userAgent));
 window.tySafe=safe;
@@ -128,7 +128,7 @@ window.tyWorldRatio=()=>{
 let finished=false,failed=false,last=Date.now(),stage='准备启动',hintTimer;
 const received={wasm:0,pck:0};
 let config=null;
-const files={wasm:'aa99db51153b',pck:lite?parts[0].compressed:'404729aadac7'};
+const files={wasm:'aa99db51153b',pck:lite?parts[0].compressed:'198f54c091ec'};
 function report(message){if(failed)return;stage=message;caption.textContent=message;last=Date.now()}
 function failure(err){
  if(failed||finished)return;
@@ -300,7 +300,7 @@ async function start(opts){
   throw new Error('需要支持 WebGL 2 和 WebAssembly 的浏览器。请尝试更新 iOS 后在 Safari 中打开。')
  }
  report('正在连接渡口');
- await Promise.all([script('touch.js?v=178ced985d'),script('index.js?v=178ced985d')]);
+ await Promise.all([script('touch.js?v=fc76e0c6da'),script('index.js?v=fc76e0c6da')]);
  if(typeof Engine!=='function'||typeof window.tyTouch!=='boolean')throw new Error('浏览器未能读取启动脚本。');
  const missing=Engine.getMissingFeatures({threads:false});
  if(missing.length)throw new Error('此浏览器无法启动 3D 画面。'+missing.join(' '));
@@ -333,7 +333,7 @@ window.tyStart=cfg=>start(cfg).catch(failure);
 
 </script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":28928168,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":28940488,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 window.tyStart(GODOT_CONFIG);
 </script>
 </body></html>
