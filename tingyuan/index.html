@@ -102,6 +102,14 @@ header nav a:first-child{border-bottom:1px solid #ad8358}
 #pilot .switch button:hover{border-color:#f0d390}
 #pilot .switch button:active{transform:translateY(1px)}
 #advice{font-size:15px;color:#cad8cf}
+@media(max-width:760px){
+ #pilot{flex-wrap:wrap;gap:7px 10px}
+ #pilot #mobileQuality button{padding-inline:10px}
+ #advice{flex-basis:100%}
+}
+@media(max-width:420px){#pilot .switch button,#pilot #mobileQuality button{padding-inline:7px;min-width:44px}}
+@media(max-width:345px){#pilot .switch button,#pilot #mobileQuality button{padding-inline:5px}}
+@media(orientation:landscape) and (min-width:600px) and (max-height:520px){#advice{flex:1;line-height:1.25}}
 .row{gap:12px 23px;padding:16px 0 20px}
 .row span{display:inline-flex;align-items:center;font-size:15px;color:#d3ddd1}
 .row kbd{display:inline-grid;place-items:center;min-width:29px;height:30px;padding-inline:8px;margin-right:9px;font:600 14px/1 system-ui,sans-serif;color:#f4d59d;border:1px solid #8f774f;border-bottom:3px solid #715732;border-radius:5px 5px 2px 2px;background:linear-gradient(#243734,#102222)}
@@ -165,7 +173,7 @@ body{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
 <div class="entry"><button id="play"><svg aria-hidden="true" viewBox="0 0 44 30" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 18q19 4 40-1l-6 6H8ZM10 19Q12 6 21 12l4 8M33 2l-9 25M7 26h11m10 0h10"/><path d="M8 19V5h8v3m-3 0h6v6h-6Z"/></svg>开始试玩</button><p id="hint">手机 / 电脑　·　约 38 MB　·　有突脸惊吓</p></div></section>
 <section id="pilot" aria-label="操作和画质">
 <div class="switch" role="group" aria-label="选择操作方式"><button id="pad" aria-pressed="false">触屏</button><button id="keys" aria-pressed="false">键鼠</button></div>
-<div id="mobileQuality" hidden class="switch" role="group" aria-label="手机画质"><button id="lite" aria-pressed="true">流畅</button><button id="fine" aria-pressed="false">标准</button></div>
+<div id="mobileQuality" hidden class="switch" role="group" aria-label="手机画面和下载方式"><button id="lite" aria-pressed="true">流畅</button><button id="sharp" aria-pressed="false">清晰</button><button id="fine" aria-pressed="false">完整包</button></div>
 <p id="advice" aria-live="polite"></p>
 </section>
 <div class="row phone"><span><kbd>左摇杆</kbd>移动</span><span><kbd>右侧滑动</kbd>转头</span><span><kbd>跑</kbd>走跑切换</span><span><kbd>交互</kbd>拾取或交谈</span><span><kbd>捂耳</kbd>按住不放</span><span><kbd>···</kbd>药囊和异闻</span></div>
@@ -186,20 +194,25 @@ issue.searchParams.set("body",["试玩平台（手机触屏 / 电脑键鼠 / Win
 document.querySelectorAll('.feedback').forEach(a=>a.href=issue.href);
 let touch=matchMedia('(pointer:coarse)').matches||(!matchMedia('(pointer:fine)').matches&&navigator.maxTouchPoints>0);
 const query=new URLSearchParams(location.search);
-let lite=query.get('lite')!=='0' && query.get('safe')!=='0';
+let profile=query.get('lite')==='0'||query.get('safe')==='0'?'fine':query.get('sharp')==='1'?'sharp':'lite';
+const modes={
+ lite:'横屏玩，按章加载。看不清路？试试「清晰」。',
+ sharp:'场景更清楚，仍按章加载。卡顿时可换回「流畅」。',
+ fine:'一次下载五章完整资源。场景清晰度跟随游戏内画质设置。'
+};
 const select=value=>{
  touch=value;document.body.classList.toggle('hand',touch);
  $('#pad').setAttribute('aria-pressed',String(touch));$('#keys').setAttribute('aria-pressed',String(!touch));
  $('#mobileQuality').hidden=!touch;
- $('#lite').setAttribute('aria-pressed',String(lite));$('#fine').setAttribute('aria-pressed',String(!lite));
- $('#hint').textContent=(touch&&lite?'首次约 14 MB':'约 38 MB')+' · 有突脸惊吓';
- $('#advice').textContent=touch?(lite?'横屏玩，先到渡口。后面的章节边玩边下。':'横屏游玩。画面更细，开始前会下载全部章节。'):'进游戏后点一下画面，用鼠标转头。按 Esc 松开鼠标。';
+ for(const id of Object.keys(modes))$('#'+id).setAttribute('aria-pressed',String(profile===id));
+ $('#hint').textContent=(touch&&profile!=='fine'?'首次约 14 MB':'约 38 MB')+' · 有突脸惊吓';
+ $('#advice').textContent=touch?modes[profile]:'进游戏后点一下画面，用鼠标转头。按 Esc 松开鼠标。';
  $('#tools span').textContent=touch?'左手移动，右手转头。点「···」用药。':'点画面转头　·　Esc 松开鼠标　·　P 暂停';
 };
-$('#lite').onclick=()=>{lite=true;select(true)};$('#fine').onclick=()=>{lite=false;select(true)};
+for(const id of Object.keys(modes))$('#'+id).onclick=()=>{profile=id;select(true)};
 select(touch);$('#pad').onclick=()=>select(true);$('#keys').onclick=()=>select(false);
 let launched=false;
-$('#retryframe').onclick=()=>{frame.src='play.html?v=68bcad4f4b&touch='+(touch?1:0)+'&safe=1&retry='+Date.now()};
+$('#retryframe').onclick=()=>{frame.src='play.html?v=4e44acea03&touch='+(touch?1:0)+'&safe=1&retry='+Date.now()};
 window.addEventListener('message',e=>{
  if(e.origin===location.origin&&e.source===frame.contentWindow&&['ty-loader','ty-running'].includes(e.data))$('#framewait').hidden=true
 });
@@ -208,7 +221,8 @@ function launch(){
  if(launched||stage.hidden||touch&&!landscape.matches)return;
  launched=true;
  $('#framewait').hidden=false;
- frame.src='play.html?v=68bcad4f4b&touch='+(touch?1:0)+(touch?(lite?'&safe=1&lite=1':'&safe=0&lite=0'):(query.get('safe')==='1'?'&safe=1':''));
+ const mobile=profile==='fine'?'&safe=0&lite=0':'&safe=1&lite=1'+(profile==='sharp'?'&sharp=1':'');
+ frame.src='play.html?v=4e44acea03&touch='+(touch?1:0)+(touch?mobile:(query.get('safe')==='1'?'&safe=1':''));
  frame.focus();
 }
 landscape.addEventListener('change',()=>{launch();if(frame.contentWindow&&touch&&!landscape.matches)frame.contentWindow.postMessage('ty-rotate',location.origin)});
