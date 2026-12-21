@@ -102,13 +102,13 @@ const select=value=>{
  $('#mobileQuality').hidden=!touch;
  $('#lite').setAttribute('aria-pressed',String(lite));$('#fine').setAttribute('aria-pressed',String(!lite));
  $('#hint').textContent=(touch&&lite?'首载约 14 MB':'约 32 MB')+' · 含突脸惊吓';
- $('#advice').textContent=touch?(lite?'低画质兼容 · 横屏游玩，按需加载章节。':'标准画质 · 横屏游玩，一次加载全部章节。'):'进入关卡后，单击画面控制视角。Esc 释放鼠标，P 暂停。';
+ $('#advice').textContent=touch?(lite?'清晰文字 · 低画质场景，横屏游玩。':'标准画质 · 横屏游玩，一次加载全部章节。'):'进入关卡后，单击画面控制视角。Esc 释放鼠标，P 暂停。';
  $('#tools span').textContent=touch?'左手移动 · 右手转向 · 点「···」用药':'单击画面控制视角　·　Esc 释放鼠标　·　P 暂停';
 };
 $('#lite').onclick=()=>{lite=true;select(true)};$('#fine').onclick=()=>{lite=false;select(true)};
 select(touch);$('#pad').onclick=()=>select(true);$('#keys').onclick=()=>select(false);
 let launched=false;
-$('#retryframe').onclick=()=>{frame.src='play.html?v=64039fb2e4&touch='+(touch?1:0)+'&safe=1&retry='+Date.now()};
+$('#retryframe').onclick=()=>{frame.src='play.html?v=1935654182&touch='+(touch?1:0)+'&safe=1&retry='+Date.now()};
 window.addEventListener('message',e=>{
  if(e.origin===location.origin&&e.source===frame.contentWindow&&['ty-loader','ty-running'].includes(e.data))$('#framewait').hidden=true
 });
@@ -117,7 +117,7 @@ function launch(){
  if(launched||stage.hidden||touch&&!landscape.matches)return;
  launched=true;
  $('#framewait').hidden=false;
- frame.src='play.html?v=64039fb2e4&touch='+(touch?1:0)+(touch?(lite?'&safe=1&lite=1':'&safe=0&lite=0'):(query.get('safe')==='1'?'&safe=1':''));
+ frame.src='play.html?v=1935654182&touch='+(touch?1:0)+(touch?(lite?'&safe=1&lite=1':'&safe=0&lite=0'):(query.get('safe')==='1'?'&safe=1':''));
  frame.focus();
 }
 landscape.addEventListener('change',()=>{launch();if(frame.contentWindow&&touch&&!landscape.matches)frame.contentWindow.postMessage('ty-rotate',location.origin)});

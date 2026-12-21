@@ -70,7 +70,7 @@ body {
     <div id="actions" hidden><button id="retry">兼容重试</button><button id="leave">返回试玩页</button></div>
   </div>
 </div>
-<link rel="stylesheet" href="touch.css?v=64039fb2e4">
+<link rel="stylesheet" href="touch.css?v=1935654182">
 <script>
 /* Single-threaded Godot 4.7 launch. Keep this inline so the failure UI also
    works if a script or a stream fails before the engine becomes available. */
@@ -82,14 +82,25 @@ const phone=query.has('touch')?query.get('touch')==='1':matchMedia('(pointer:coa
 const lite=phone&&query.get('lite')!=='0'&&query.get('safe')!=='0';
 const safe=lite||query.get('safe')==='1';
 window.tyLite=lite;
-const parts=[{"url":"lite-0.pck","size":4362628,"digest":"1f24d17b7475ecd0af2911205e08667c418336e77807bb30ae1fbb2ef05773b1","compressed":"fcf33ee92d58"},{"url":"lite-1.pck","size":5092644,"digest":"96aa1b5eea8717e439463b0dc7613d62d4f97149c93f586caacc629c29c798c1"},{"url":"lite-2.pck","size":113216,"digest":"a88965037c9ff86b388480d0a1bac210f49c16ef1c9d57785d97342155a35f5b"},{"url":"lite-3.pck","size":147752,"digest":"9e6c1d54945afd3f30ec5537a6f3731b1eafbbbfd82cb9967eef03b4d3b50fcd"},{"url":"lite-4.pck","size":121548,"digest":"9da2d7f6645cf908baef739742e5071cabf4384b6d8526305415556596d90bf3"},{"url":"lite-5.pck","size":122440,"digest":"d7ddc34f1cd14273b95cd12637c1333d1dadb2dd25d3d63e1d569869408374b9"},{"url":"lite-6.pck","size":3764108,"digest":"71634e21258122aa6ef0e4b96870bb2dfaab8bdcf313f2fe5bf234d1bb128c17"}];
+const parts=[{"url":"lite-0.pck","size":4363540,"digest":"84ee66e78fedc7cb8aa75f162a938945492555fd0463f441fe0a6ddaeac88549","compressed":"e7c62d32a726"},{"url":"lite-1.pck","size":5092644,"digest":"96aa1b5eea8717e439463b0dc7613d62d4f97149c93f586caacc629c29c798c1"},{"url":"lite-2.pck","size":113216,"digest":"a88965037c9ff86b388480d0a1bac210f49c16ef1c9d57785d97342155a35f5b"},{"url":"lite-3.pck","size":147752,"digest":"9e6c1d54945afd3f30ec5537a6f3731b1eafbbbfd82cb9967eef03b4d3b50fcd"},{"url":"lite-4.pck","size":121548,"digest":"9da2d7f6645cf908baef739742e5071cabf4384b6d8526305415556596d90bf3"},{"url":"lite-5.pck","size":122440,"digest":"d7ddc34f1cd14273b95cd12637c1333d1dadb2dd25d3d63e1d569869408374b9"},{"url":"lite-6.pck","size":3764108,"digest":"71634e21258122aa6ef0e4b96870bb2dfaab8bdcf313f2fe5bf234d1bb128c17"}];
 const ios=/iPhone|iPod|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 window.tyApple=ios || (navigator.vendor==='Apple Computer, Inc.' && /Safari/.test(navigator.userAgent));
 window.tySafe=safe;
+// Keep 2D glyphs close to the physical pixel grid, independently of the 3D budget.
+// Limit both long edge and total pixels for tablets and orientation changes.
+window.tyCanvasRatio=()=>{
+ const w=Math.max(innerWidth,1),h=Math.max(innerHeight,1);
+ const edge=query.has('retry')?1280:1792;
+ return Math.min(devicePixelRatio||1,2.6,edge/Math.max(w,h),Math.sqrt(1560000/(w*h)));
+};
+window.tyWorldRatio=()=>{
+ const old=Math.min(devicePixelRatio||1,1.35,(safe?800:window.tyApple?960:1120)/Math.max(1,innerWidth,innerHeight));
+ return Math.min(1,old/window.tyCanvasRatio());
+};
 let finished=false,failed=false,last=Date.now(),stage='准备启动',hintTimer;
 const received={wasm:0,pck:0};
 let config=null;
-const files={wasm:'aa99db51153b',pck:lite?parts[0].compressed:'3504abeeec5a'};
+const files={wasm:'aa99db51153b',pck:lite?parts[0].compressed:'ee67826e1cef'};
 function report(message){if(failed)return;stage=message;caption.textContent=message;last=Date.now()}
 function failure(err){
  if(failed||finished)return;
@@ -261,7 +272,7 @@ async function start(opts){
   throw new Error('需要支持 WebGL 2 和 WebAssembly 的浏览器。请尝试更新 iOS 后在 Safari 中打开。')
  }
  report('正在连接渡口');
- await Promise.all([script('touch.js?v=64039fb2e4'),script('index.js?v=64039fb2e4')]);
+ await Promise.all([script('touch.js?v=1935654182'),script('index.js?v=1935654182')]);
  if(typeof Engine!=='function'||typeof window.tyTouch!=='boolean')throw new Error('浏览器未能读取启动脚本。');
  const missing=Engine.getMissingFeatures({threads:false});
  if(missing.length)throw new Error('此浏览器无法启动 3D 画面。'+missing.join(' '));
@@ -293,7 +304,7 @@ window.tyStart=cfg=>start(cfg).catch(failure);
 })();
 </script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":22489928,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":22490840,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 window.tyStart(GODOT_CONFIG);
 </script>
 </body></html>
