@@ -70,7 +70,7 @@ const issue=new URL("https://github.com/VioletGo9133/VioletGo319.github.io/issue
 issue.searchParams.set("title","[听渊 0.19] 试玩反馈 · ");
 issue.searchParams.set("body",["试玩平台（手机触屏 / 电脑键鼠 / Windows）、机型及浏览器：","章节、地点或操作：","最有印象的瞬间：","哪里让你困惑，或遇到什么问题？","希望怎么改？","", "如果是故障，欢迎附上复现步骤和截图。请勿提交个人信息或存档。"].join(String.fromCharCode(10)));
 document.querySelectorAll('.feedback').forEach(a=>a.href=issue.href);
-let touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>1;
+let touch=matchMedia('(pointer:coarse)').matches||(!matchMedia('(pointer:fine)').matches&&navigator.maxTouchPoints>0);
 const select=value=>{
  touch=value;document.body.classList.toggle('hand',touch);
  $('#pad').setAttribute('aria-pressed',String(touch));$('#keys').setAttribute('aria-pressed',String(!touch));
@@ -83,7 +83,7 @@ const landscape=matchMedia('(orientation:landscape)');
 function launch(){
  if(launched||stage.hidden||touch&&!landscape.matches)return;
  launched=true;
- frame.src='play.html?v=4f42ff988e&touch='+(touch?1:0);
+ frame.src='play.html?v=234b37a909&touch='+(touch?1:0);
  frame.focus();
 }
 landscape.addEventListener('change',()=>{launch();if(frame.contentWindow&&touch&&!landscape.matches)frame.contentWindow.postMessage('ty-rotate',location.origin)});

@@ -2,6 +2,7 @@
 'use strict';
 const query=new URLSearchParams(location.search);
 window.tyTouch=query.has('touch')?query.get('touch')==='1':matchMedia('(pointer:coarse)').matches;
+window.tyBudget=(navigator.deviceMemory||4)<=4;
 if(!window.tyTouch)return;
 const panel=document.createElement('div');
 panel.id='touch';document.body.append(panel);
