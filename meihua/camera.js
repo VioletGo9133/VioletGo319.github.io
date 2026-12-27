@@ -71,7 +71,7 @@ function put(el,x,y,w,h){
 }
 function loadModel(){
  const model=scene;
- const url=model===ROOM.tall?'assets/tall.webp':'assets/study.webp?v=10';
+ const url=model===ROOM.tall?'assets/tall.webp?v=11':'assets/study.webp?v=11';
  loaded=false;fallback.hidden=false;room.hidden=true;
  fallback.src=url;fallback.width=scene.w;fallback.height=scene.h;
  $('#underlay').style.backgroundImage='url('+url+')';
