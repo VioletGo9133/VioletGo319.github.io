@@ -2,41 +2,43 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#e1deda">
+<meta name="theme-color" content="#c58b67">
 <title data-zh="梅花茶舍">Plum Blossom Teahouse</title>
-<meta name="description" data-zh-content="走进梅花茶舍，看看白板上的留言。" content="Step into the Plum Blossom Teahouse and read the whiteboard.">
-<link rel="icon" href="assets/bloom.svg">
-<link rel="preload" href="assets/room.bin?v=5" as="fetch" crossorigin>
-<link rel="preload" as="image" href="assets/finishes.webp?v=5">
-<link rel="stylesheet" href="style.css?v=6">
+<meta name="description" data-zh-content="走进梅花茶舍，看看白板上的留言，陪橘猫坐一会儿。" content="Step into the Plum Blossom Teahouse, read the board and spend a quiet moment with the cat.">
+<link rel="icon" type="image/svg+xml" href="assets/bloom.svg?v=7">
+<link rel="preload" media="(max-aspect-ratio: 109/100)" href="assets/tall.webp" as="image">
+<link rel="preload" media="(min-aspect-ratio: 109/100)" href="assets/study.webp" as="image">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" id="icons"><defs>
-<symbol id="full" viewBox="0 0 24 24"><path d="M3.2 8.4V5.6q0-2.4 2.4-2.4h2.8M15.6 3.2h2.8q2.4 0 2.4 2.4v2.8m0 7.2v2.8q0 2.4-2.4 2.4h-2.8m-7.2 0H5.6q-2.4 0-2.4-2.4v-2.8" fill="none" stroke="#422d23" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/></symbol>
-<symbol id="exitfull" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6"/></symbol>
-<symbol id="back" viewBox="0 0 24 24"><path d="M2.5 10.1Q8.8 8.4 12 3.9Q15 8.4 21.5 10.1M4.25 9.6Q12 11.6 19.75 9.6M5.8 11v8.6m12.4-8.6v8.6m-15.2.2h18M10 19.6v-5.2h4v5.2" fill="none" stroke="#422d23" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/><circle cx="12" cy="3.45" r="1.26" fill="#b53727"/></symbol>
-<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
-<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
-<symbol id="lock" viewBox="0 0 24 24"><path d="M7.3 10V7.45a4.7 4.7 0 1 1 9.4 0V10M4.45 12.3c0-1.55.77-2.48 2.38-2.48h10.34c1.65 0 2.38.93 2.38 2.48v5.96c0 1.84-2.58 2.83-7.55 2.83s-7.55-.99-7.55-2.83Z" fill="none" stroke="#422d23" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/><circle cx="12" cy="14.3" r="1.58" fill="#b53727"/><path d="M12 15v2.25" fill="none" stroke="#b53727" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.88"/></symbol>
-<symbol id="expand" viewBox="0 0 24 24"><path d="M16.35 16.3l4.83 4.83M17.95 10.5a7.45 7.45 0 1 1-14.9 0 7.45 7.45 0 1 1 14.9 0Z" fill="none" stroke="#422d23" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/><path d="M7.42 10.45h6.1m-3.05-3.1v6.2" fill="none" stroke="#b53727" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3.6 8.8V6q0-2.4 2.4-2.4h2.8m6.4 0H18q2.4 0 2.4 2.4v2.8m0 6.4V18q0 2.4-2.4 2.4h-2.8m-6.4 0H6q-2.4 0-2.4-2.4v-2.8"/></symbol>
+<symbol id="exitfull" viewBox="0 0 24 24"><path d="M3 8.5h3.5q2 0 2-2V3m7 0v3.5q0 2 2 2H21M3 15.5h3.5q2 0 2 2V21m7 0v-3.5q0-2 2-2H21"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M2 10.3Q8.7 8.3 12 4Q15.3 8.3 22 10.3M4.3 10q7.7 1.4 15.4 0M5.7 10.7v9.2m12.6-9.2v9.2M3 20h18m-11 0v-5h4v5"/><circle cx="12" cy="3.8" r="1.6" fill="var(--accent,#b53727)" stroke="none"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4.5 12h15"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><path d="M7.5 10V7.4a4.5 4.5 0 0 1 9 0V10"/><rect x="4.7" y="9.6" width="14.6" height="11.6" rx="3.3"/><path d="M12 15v2" stroke="#b33122" stroke-width="1.95"/><circle cx="12" cy="14.5" r="1.55" fill="#b33122" stroke="none"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5" stroke-width="2.3"/><path d="M7.5 10.5h6m-3-3v6" stroke="var(--accent,#b53727)" stroke-width="2"/></symbol>
 </defs></svg>
 <main id="app" class="viewer">
- <canvas id="room" aria-hidden="true"></canvas>
- <div id="curtain" aria-hidden="true"><img src="assets/plum.svg?v=5" alt=""></div>
+ <div id="underlay"></div><img id="fallback" alt=""><canvas id="room" aria-hidden="true"></canvas>
+ <div id="motes" aria-hidden="true"></div>
+ <button id="kitty" aria-label="Pet the cat" data-zh-aria-label="摸摸橘猫" tabindex="0"></button>
  <div id="surface">
    <div id="porcelain"></div>
    <img id="posted" src="board.png" alt="Whiteboard" aria-label="Whiteboard" data-zh-aria-label="白板" hidden>
    <div id="sketch" aria-hidden="true">
+     <img src="assets/invitation.svg" draggable="false" alt="">
      <svg class="greeting" viewBox="0 0 1800 1000">
-       <g class="en-only" transform="translate(54 110) rotate(2) scale(.59)">
+       <g class="en-only" transform="translate(414 466) rotate(-2 480 0) scale(1.21)">
          <!-- Hand-lettered "Time for tea?" -->
          <path d="M3-35Q41-41 95-37M52-38Q42 17 43 57M92-3Q88 19 88 42Q89 55 100 44M95-34l-1 3M121-6Q123 3 119 46C136-18 164-22 155 43C175-17 199-25 193 22Q188 53 207 41M224 22C279 20 262-19 241-6C211 14 220 68 267 38"/>
          <path d="M310 55Q321-70 364-38M300 6Q332 1 349 3M378-4C349 4 344 52 377 46C412 41 410-17 375-3M424-7Q429 13 422 46Q435-10 464-4"/>
          <path d="M537-38Q516 80 556 36M503-3L561-8M568 23C625 18 603-21 582-3C556 19 566 68 611 39M669 2C645-24 611 43 635 46C648 48 661 27 671-6Q661 64 684 40M707-22C722-56 785-53 778-20C773 3 733-4 736 24"/>
-         <circle cx="735" cy="52" r="4.7" stroke-width="2.5" fill="currentColor"/>
+         <circle cx="735" cy="52" r="4.7" stroke-width="2.5" fill="#403637"/>
        </g>
-       <text class="zh-only" x="62" y="132" transform="rotate(2 62 132) scale(.51)" text-anchor="start">来喝杯茶吧</text>
-       <path d="M737 588Q965 555 1218 568Q1137 575 1090 588" stroke="currentColor" transform="translate(-95 -123) scale(.521)"/>
+       <text class="zh-only" x="900" y="524" text-anchor="middle" transform="rotate(-2 900 465)">来喝杯茶吧</text>
+       <path d="M737 588Q965 555 1218 568Q1137 575 1090 588" stroke="#cb5536"/>
      </svg>
    </div>
  </div>
@@ -44,8 +46,8 @@
  <div id="paper" hidden aria-label="Drag or pinch to explore the board" data-zh-aria-label="拖动或双指缩放白板" tabindex="0"></div>
 
  <div id="intro">
-   <h1><img src="assets/plum.svg?v=5" alt=""><span data-zh="梅花茶舍">Plum Blossom Teahouse</span></h1>
-   <div class="buttons tools">
+   <h1><img src="assets/plum.svg?v=7" alt=""><span data-zh="梅花茶舍">Plum Blossom Teahouse</span></h1>
+   <div class="buttons">
      <button class="pill" id="language" type="button" lang="zh-CN" aria-label="Switch to Chinese">中文</button>
      <a class="pill circle" id="owner" href="https://plum-study-b7q4.hawkdove.chatgpt.site/" referrerpolicy="no-referrer" aria-label="Owner sign-in" data-zh-aria-label="仅限主人登录" title="Owner sign-in" data-zh-title="仅限主人登录"><svg><use href="#lock"/></svg></a>
      <button class="pill circle" id="fullscreen" title="Full screen" data-zh-title="全屏" aria-label="Full screen" data-zh-aria-label="全屏"><svg><use href="#full"/></svg></button>
@@ -62,5 +64,5 @@
  </section>
  <div id="message" role="status" aria-live="polite"></div>
 </main>
-<script src="language.js?v=5"></script><script src="room.js?v=5"></script><script src="camera.js?v=6"></script><script src="board.js?v=5"></script>
+<script src="language.js?v=7"></script><script src="room.js?v=7"></script><script src="camera.js?v=7"></script><script src="board.js?v=7"></script>
 </body></html>
