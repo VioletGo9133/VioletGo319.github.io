@@ -272,9 +272,11 @@ function syncBoardScreen(inside){
   exitScreen().catch(()=>{});
  }
 }
+let catEyes;
 function travelTo(inside){
  if(travel||focused===inside)return;
  document.activeElement?.blur();travel=true;focused=inside;
+ if(inside)catEyes?.sleep();
  syncBoardScreen(inside);
  if(inside){fov=startZoom();px=py=0}
  app.classList.toggle('inside',inside);app.classList.add('moving');
@@ -311,8 +313,12 @@ function initRoom(){
    const m=document.createElement('i');m.style.cssText='left:'+Math.random()*94+'%;top:'+Math.random()*105+'%;animation-delay:-'+Math.random()*19+'s;animation-duration:'+(10+Math.random()*11)+'s';
    $('#motes').append(m)
  }
+ catEyes=makeCatEyes(kitty,()=>focused||travel?null:scene,reduced);
  kitty.onclick=()=>{
-   const n=document.createElement('span');n.textContent='♥';n.style.left=(30+Math.random()*42)+'%';kitty.append(n);setTimeout(()=>n.remove(),1500)
+   if(focused||travel)return;
+   catEyes.wake();
+   if(reduced.matches||kitty.querySelector("span"))return;
+   const n=document.createElement('span');n.setAttribute('aria-hidden','true');n.textContent='♥';n.style.left=(30+Math.random()*42)+'%';kitty.append(n);setTimeout(()=>n.remove(),1500)
  };
  const full=$('#fullscreen');
  function sync(){

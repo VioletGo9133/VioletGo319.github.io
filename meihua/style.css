@@ -25,7 +25,8 @@ button:disabled{cursor:default;opacity:.31}
 .inside #enter,.inside #intro,.inside #motes,.inside #kitty{opacity:0;pointer-events:none}
 .marked #enter:focus-visible>span{opacity:1}
 #kitty{position:absolute;cursor:grab;border-radius:50%;z-index:2}
-#kitty span{position:absolute;font-size:clamp(20px,2.15vw,44px);top:10%;color:#d4452c;text-shadow:0 1px 2px #ffeed2;animation:heart 1.43s ease-out forwards}
+#kitty:active{transform:none}
+#kitty span{pointer-events:none;position:absolute;font-size:clamp(20px,2.15vw,44px);top:10%;color:#d4452c;text-shadow:0 1px 2px #ffeed2;animation:heart 1.43s ease-out forwards}
 @keyframes heart{0%{opacity:0;translate:0 0;scale:.35}23%{scale:1.18;opacity:1}69%{opacity:.97}100%{translate:3px -240%;opacity:0;scale:.83;rotate:12deg}}
 #motes{transition:opacity .55s}
 #motes i{position:absolute;width:3px;height:3px;border-radius:100%;box-shadow:0 0 7px 1px #fff2a8;background:#ffffce;animation:float 19s ease-in-out infinite;opacity:0}
