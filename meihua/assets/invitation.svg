@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1000" fill="none" stroke="#39343a" stroke-width="8.6" stroke-linecap="round" stroke-linejoin="round">
+<!-- A quick marker sketch for the empty board. -->
+<g transform="translate(898 284) rotate(-2) scale(1.12)" stroke-width="6.5">
+ <path d="M-152 49q78-3 117-2 60 2 146-1M125 47l21-2" stroke-width="5"/>
+ <path d="M-118 5c-4-21 4-64 7-65 6-3 24 16 32 23q27-7 52 0Q-8-58 4-56q5 11 8 39c0 7 6 9 7 22q5 42-61 41c-40 2-79-1-76-41Z" fill="#fff8e3" fill-opacity=".28"/>
+ <path d="M-108-26l4-19 13 12m72 2 15-15 4 19" stroke="#dd7842" fill="#ed995b" stroke-width="4"/>
+ <path d="M-70-34l4 15m11-16 2 10m13-10v13" stroke="#df8645" stroke-width="9"/>
+ <path d="M-87 3q7 13 17 3M-33 5q9 9 17-2M-57 12l6 1 4-2m-5 3q-2 9-9 7m9-7q3 8 11 5M-108 14l-24-5m24 13-21 4m127-14 27-6m-26 14 25 4" stroke-width="5.7"/>
+ <path d="M11-21q40-35 79-9 35 23 18 66m-96-8Q66-6 101 21c25 19-10 28-28 26M18 27Q7 20 2 34c-6 15 24 16 28 4m-121 5c-34 8-47-5-30-16"/>
+ <path d="M50-31l8 16m12-12 7 13M94 1l-13 5m20 1-10 7" stroke="#df8645" stroke-width="8.5"/>
+ <path d="M55-74h22L54-51l25-3m11-52 30-2-26 29 33-3" stroke-width="5.5" stroke="#675c54"/>
+ <path stroke="#db5a3f" stroke-width="6.8" d="M-167-37q-35-32-15-36 10-3 13 11 8-20 18-11 8 8-16 36Z"/>
+ <path d="M159-14q13-1 18-19 2 15 15 17-12 4-16 18-3-13-17-16ZM-215 13l4-20 2 19 16 3-17 3-3 16-2-16-15-2Z" stroke-width="5" stroke="#e69236"/>
+</g>
+<g transform="translate(431 415) rotate(-1 470 57) scale(1.43)" stroke-width="6.5">
+ <g transform="translate(0 2) rotate(-3 45 50)"><path d="M40 2Q33 20 4 44M39 7Q55 24 83 34L90 33M40 29L48 39M19 54Q50 49 70 48 65 59 41 84"/></g>
+ <g transform="translate(102 -2) rotate(3 45 50)"><path d="M15 20Q50 16 72 15M7 46Q54 41 84 40M48 19Q47 44 39 59 30 75 6 83M43 45Q62 72 84 77L89 75"/></g>
+ <g transform="translate(206 -1) rotate(-4 45 50)"><path d="M9 10Q10 21 7 27M12 16Q52 10 80 11L72 26M32 25Q29 41 24 50Q50 46 68 46 66 69 57 84L44 76M34 32Q48 29 60 29M9 67L52 60"/></g>
+ <g transform="translate(305 3) rotate(-1 45 50)"><path d="M42 2V35M43 19l31-4M24 37l1 23M25 38Q51 34 69 34L66 54M25 58Q45 54 67 54M17 68L7 82M36 67L38 78M55 66L60 77M73 64L85 78"/></g>
+ <g transform="translate(407 0) rotate(3 45 50)"><path d="M32 8Q23 27 2 46M21 29L20 84M35 40Q60 36 87 34M58 6Q59 37 58 84"/></g>
+ <g transform="translate(506 -1) rotate(-4 45 50)"><path d="M46 7Q31 24 12 36M59 27Q37 56 14 73L75 65M57 48Q71 60 82 76"/></g>
+ <g transform="translate(605 2) rotate(5 45 50)"><path d="M4 23C8-1 53-1 49 21 46 36 24 36 26 54"/><circle cx="26" cy="73" r="5" fill="#39343a" stroke-width="1"/></g>
+</g>
+<path d="M750 575q168-30 497-26-66 1-160 17" stroke="#cd5936" stroke-width="8"/>
+</svg>
