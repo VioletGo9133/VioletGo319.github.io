@@ -24,13 +24,10 @@ button:disabled{cursor:default;opacity:.31}
 #enter>span{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;gap:10px;padding:0 24px;height:49px;font-size:17px;scale:var(--prompt);transition:opacity .22s,translate .25s,background .2s}
 #enter:active{transform:none}
 #enter:focus-visible>span{outline:4px solid #4595de;outline-offset:4px}
-.inside #enter,.inside #intro,.inside #sketch,.marked #sketch,.marked #enter>span,.inside #kitty{opacity:0;pointer-events:none}
+.inside #enter,.inside #intro,.inside #sketch,.marked #sketch,.marked #enter>span{opacity:0;pointer-events:none}
 .marked #enter>span{left:auto;right:16px;top:13%;translate:0 0;border-radius:100%;padding:0;width:44px;height:44px}
 .marked #enter>span span{display:none}
 .marked #enter:focus-visible>span{opacity:1}
-#kitty{position:absolute;cursor:grab;border-radius:50%;z-index:2}
-#kitty span{position:absolute;font-size:clamp(20px,2.15vw,44px);top:10%;color:#d4452c;text-shadow:0 1px 2px #ffeed2;animation:heart 1.43s ease-out forwards}
-@keyframes heart{0%{opacity:0;translate:0 0;scale:.35}23%{scale:1.18;opacity:1}69%{opacity:.97}100%{translate:3px -240%;opacity:0;scale:.83;rotate:12deg}}
 #intro,#editorTop{position:absolute;display:flex;align-items:center;justify-content:space-between;top:calc(var(--st) + clamp(24px,3.6vh,56px));left:max(env(safe-area-inset-left),3.45vw);right:max(env(safe-area-inset-right),3.45vw);z-index:4;pointer-events:none;transition:opacity .24s}
 h1,h2{margin:0;font-family:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;font-size:clamp(25px,2.12vw,36px);letter-spacing:.065em;display:flex;align-items:center;line-height:1.25;font-weight:800}
 h1{color:#392213;text-shadow:0 1px 11px #ffe9cb82;gap:.38em}
@@ -169,7 +166,7 @@ footer>span{color:#795f4c;font-size:14px}
 @media(max-height:489px) and (max-width:559px){
  #dock{transform:scale(.78);transform-origin:bottom}
 }
-@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}#kitty span{opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}}
 #app:not(.ready) #surface,#app:not(.ready) #sketch,#app:not(.ready) #enter,.marked #sketch{visibility:hidden}
 .marked #sketch{transition:none}
 #notebook,#confirmBox{touch-action:pan-y}
@@ -187,7 +184,6 @@ html:lang(en) {font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 #language{min-width:58px;font-size:15px;padding:0 14px}
 #intro :focus-visible,.action:focus-visible{outline:3px solid #157dce;outline-offset:3px}
 #sketch>img,#sketch>.greeting{width:100%;height:100%;position:absolute;inset:0}
-#sketch>img{clip-path:inset(0 0 61% 0)}
 #sketch>.greeting{stroke-width:8px;stroke:#403637;stroke-linecap:round;stroke-linejoin:round}
 :lang(en) .zh-only,:lang(zh) .en-only{display:none!important}
 .greeting text{font:600 116px "STKaiti","KaiTi","Kaiti SC","Noto Serif CJK SC",serif;stroke:none;fill:#403637;letter-spacing:10px}
@@ -233,12 +229,11 @@ html:lang(en) {font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 #language{font-family:system-ui,"PingFang SC",sans-serif}
 
 /* Tea porcelain, walnut ink and a small amount of cinnabar. */
-#app{background:linear-gradient(130deg,#ffeac4,#bf825c);--drop:0 3px 9px #49240620,0 1px 2px #4d24121d;color:#422d23}
+#app{background:#d2ccc8;--drop:0 3px 9px #49240620,0 1px 2px #4d24121d;color:#422d23}
 #app:not(.inside) #room{cursor:grab;pointer-events:auto}
 #app:not(.inside) #room:active{cursor:grabbing}
-#steam,#curtain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#steam{z-index:2}
-#curtain{background:#faefdb;z-index:3;display:grid;place-items:center;transition:opacity .35s}
+#curtain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#curtain{background:#eeece9;z-index:3;display:grid;place-items:center;transition:opacity .35s}
 #curtain img{width:56px;animation:bloom 1.5s ease-in-out infinite alternate}
 @keyframes bloom{to{transform:translateY(-7px)}}
 .rendered #curtain{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .32s}
@@ -246,7 +241,7 @@ html:lang(en) {font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 #porcelain{opacity:0}
 .simplified #porcelain{opacity:1}
 #intro{top:calc(var(--st) + clamp(17px,3.1vh,34px));left:max(2.8vw,env(safe-area-inset-left));right:max(2.8vw,env(safe-area-inset-right))}
-#intro h1,#intro .tools,#enter>span,#editorTop .pill{border:1px solid #fff7e6e8;background:#fff9eef8;box-shadow:var(--drop);color:#422d23;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#intro h1,#intro .tools,#enter>span,#editorTop .pill{border:1px solid #ffffffe0;background:#fffef9ea;box-shadow:var(--drop);color:#422d23;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #intro h1{padding:6px 20px 6px 11px;border-radius:19px;line-height:1.07;gap:9px;font-size:clamp(21px,1.82vw,28px);font-weight:650;letter-spacing:.12em}
 html:lang(en) #intro h1{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.04em;font-weight:600}
 #intro h1 img{width:41px}
@@ -259,13 +254,6 @@ html:lang(en) #intro h1{font-family:Georgia,'Times New Roman',serif;letter-spaci
 #intro .tools .library{padding:0;width:49px}
 #intro .tools .library span{display:none}
 #intro .tools svg{width:22px;height:22px}
-#intro #shutterMenu{position:absolute;right:0;top:calc(100% + 12px);width:min(248px,84vw);padding:17px 20px;border-radius:20px}
-#shutterMenu label{display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:600}
-#opening{font-size:14px;color:#9e3a25;font-variant-numeric:tabular-nums}
-#blind{display:block;cursor:pointer;width:100%;height:26px;margin:9px 0 0;appearance:none;background:none;accent-color:#b53727;touch-action:none}
-#blind::-webkit-slider-runnable-track{height:5px;border-radius:4px;background:linear-gradient(to right,#b53727 var(--at),#eadccc var(--at))}
-#blind::-moz-range-track{height:5px;background:#eadccc;border-radius:4px}
-#blind::-webkit-slider-thumb{appearance:none;width:19px;height:19px;border-radius:50%;margin-top:-7px;background:#b53727;border:2px solid #fff9ef;box-shadow:0 1px 4px #45281665}
 #enter>span{gap:8px;padding:0 17px;height:42px;font-size:15px;border-radius:16px}
 #enter>span svg{width:19px;height:19px}
 #enter:hover>span.dark{background:#fffefa}
@@ -275,8 +263,6 @@ html:lang(en) #intro h1{font-family:Georgia,'Times New Roman',serif;letter-spaci
 #editorTop #zoom{border-radius:17px}
 #dock{border:1px solid #fffbef}
 #surface{transform-style:flat}
-#kitty{z-index:3}
-#kitty span{font-size:clamp(19px,2vw,33px)}
 .zen:not(.inside) #intro .tools{background:transparent;box-shadow:none;border-color:transparent}
 .zen #intro .tools>.pill:not(#fullscreen){visibility:hidden}
 .zen #intro .tools>#fullscreen{background:#fff7e5}
@@ -309,4 +295,20 @@ html:lang(en) #intro h1{font-family:Georgia,'Times New Roman',serif;letter-spaci
  #intro{top:calc(var(--st) + 9px)}
  #intro h1{font-size:17px}
  #intro h1 img{width:28px}
+}
+
+#sketch>.greeting{color:#42648a;stroke:currentColor;stroke-width:6.5px;opacity:.84}
+#sketch>.greeting text{fill:currentColor}
+#intro .tools #desk[aria-pressed=true]{background:#eee4dc}
+#enter>span{font-weight:500;font-size:14px;height:39px;border-radius:23px;padding:0 16px}
+#office{position:absolute;z-index:2;cursor:zoom-in}
+#office:active{transform:none}
+#backRoom{position:absolute;bottom:calc(26px + var(--sb));z-index:5;left:50%;translate:-50% 0}
+#app.study #enter{opacity:0;pointer-events:none}
+#intro h1,#intro .tools{box-shadow:0 3px 15px #23201e12,0 1px 2px #24201b12}
+#app:not(.rendered) #desk{visibility:hidden}
+@media(max-width:351px){
+ #intro .tools #language{min-width:34px;padding:0 3px;font-size:12px}
+ #intro .tools .circle,#intro .tools .library{width:33px}
+ #intro h1{gap:3px}
 }
