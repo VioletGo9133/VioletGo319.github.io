@@ -113,11 +113,11 @@ function computeLayout(){
  const previous=layout;
  const safeTop=parseFloat(getComputedStyle(app).paddingTop)||0,safeBottom=parseFloat(getComputedStyle(app).paddingBottom)||0;
  const tight=w<720||h<550;
- const mt=(tight?61:88)+safeTop,mb=(w<690?(h<490?67:140):h<550?66:104)+safeBottom;
+ const mt=(tight?61:88)+safeTop,mb=(tight?30:64)+safeBottom;
  const gap=tight?Math.min(19,w*.042):Math.min(78,w*.054);
  baseScale=Math.min((w-2*gap)/W,(h-mt-mb)/H);
  fit={x:w*.5,y:mt+(h-mt-mb)*.5,top:mt,bottom:h-mb,gap};
- if(ratio<.83)fit.y+=Math.min(26,h*.032);
+ 
  layout={w,h,bw,bh,x,y,viewMatrix};
  const dpr=Math.min(2,window.devicePixelRatio||1);
  if(gl){room.width=Math.round(w*dpr);room.height=Math.round(h*dpr);gl.viewport(0,0,room.width,room.height)}
@@ -159,9 +159,7 @@ function zoomAt(z,x=fit.x,y=fit.y){
  px=x-fit.x-(x-fit.x-px)*target/fov;py=y-fit.y-(y-fit.y-py)*target/fov;fov=target;renderView()
 }
 function startZoom(){
- const ratio=layout.w/layout.h;
- if(ratio>=.82)return 1;
- return clamp(Math.round((fit.bottom-fit.top)*.74/(H*baseScale)*4)/4,1.25,2.25)
+ return layout.w/layout.h<.82 && !app.classList.contains("published") ? 1.5 : 1;
 }
 function travelTo(inside){
  if(travel||focused===inside)return;
@@ -185,7 +183,7 @@ function travelTo(inside){
      $('#editor').inert=$('#editor').hidden=!inside;
      if(inside){
       paper.focus({preventScroll:true});
-      if(fov>1&&!shownHint){toast('双指移动或缩放，点百分比看全板',3300);shownHint=true}
+      if(fov>1&&!shownHint){toast(tr('Pinch to zoom. Tap the percentage to fit the board.', '双指移动或缩放，点百分比看全板'),3300);shownHint=true}
      }
    }else raf=requestAnimationFrame(tick)
  }
@@ -207,8 +205,9 @@ function initRoom(){
  const full=$('#fullscreen');
  function sync(){
    let active=document.fullscreenElement||document.webkitFullscreenElement||app.classList.contains('zen');
-   full.title=active?'退出全屏':'全屏';full.setAttribute('aria-label',full.title);full.querySelector('use').setAttribute('href',active?'#exitfull':'#full');
+   full.title=active?tr('Exit full screen','退出全屏'):tr('Full screen','全屏');full.setAttribute('aria-label',full.title);full.querySelector('use').setAttribute('href',active?'#exitfull':'#full');
  }
+ window.addEventListener('tealanguage',sync);sync();
  function zen(){app.classList.toggle('zen');sync()}
  document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);
  full.onclick=async()=>{

@@ -1,95 +1,68 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#c58b67">
-<title>梅花茶舍</title>
-<meta name="description" content="在午后的茶舍里，走近白板，随手写下几行字。可用手指、触控笔或键盘，白板自动保存在此浏览器。">
+<title data-zh="梅花茶舍">Plum Blossom Teahouse</title>
+<meta name="description" data-zh-content="走进梅花茶舍，看看白板上的留言，陪橘猫坐一会儿。" content="Step into the Plum Blossom Teahouse, read the board and spend a quiet moment with the cat.">
 <link rel="icon" href="assets/plum.svg">
 <link rel="preload" media="(max-aspect-ratio: 109/100)" href="assets/tall.webp" as="image">
 <link rel="preload" media="(min-aspect-ratio: 109/100)" href="assets/study.webp" as="image">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" id="icons"><defs>
-<symbol id="book" viewBox="0 0 24 24"><rect x="5" y="3" width="16" height="18" rx="2.5"/><path d="M9 3v18M3 8h3m-3 8h3m7-8h4"/></symbol>
 <symbol id="full" viewBox="0 0 24 24"><path d="M3.4 9V5Q3.4 3.4 5 3.4H9m6 0h4q1.6 0 1.6 1.6v4m0 6v4q0 1.6-1.6 1.6h-4m-6 0H5q-1.6 0-1.6-1.6v-4"/></symbol>
 <symbol id="exitfull" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6"/></symbol>
-<symbol id="pen" viewBox="0 0 24 24"><path d="m14 5 1.9-1.9q1.7-1.6 3.3 0l1.7 1.7q1.6 1.6 0 3.3L9 20l-6 1 1-6ZM13.8 5.2l5 5M4 15l5 5"/></symbol>
-<symbol id="marker" viewBox="0 0 24 24"><path d="m14.8 2.8-10 10 6.4 6.4 10-10q.8-.9 0-1.8l-4.6-4.6q-.9-.8-1.8 0ZM5 13l-1.5 4.3 3.2 3.2L11 19M4 18l-2 3h5M12 6l6 6"/></symbol>
 <symbol id="back" viewBox="0 0 24 24"><path d="M3 20V9.6l9-7 9 7V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol>
-<symbol id="rubber" viewBox="0 0 24 24"><path d="m3.5 12.8 9.1-9.6a2 2 0 0 1 3 0L21 8.3a2 2 0 0 1 0 3l-9.6 9.8H8.6l-5.1-5.2a2 2 0 0 1 0-3ZM7 9l8 8m-4 4h11"/></symbol>
-<symbol id="letter" viewBox="0 0 24 24"><path d="M4 8V4h16v4m-8-4v16m-4 0h8"/></symbol>
-<symbol id="hand" viewBox="0 0 24 24"><path d="M7.3 12.7v-8c.1-2.4 3.4-2.4 3.4 0v6-7.4c0-2.4 3.4-2.4 3.4 0v7.4-6.1c0-2.5 3.4-2.4 3.4 0v7.2-4.5c0-2.1 3.4-2.1 3.4 0v6.5c0 5.2-3.3 8.2-7.4 8.2-3.5 0-5-1.1-6.4-2.8l-4.4-6c-1.6-2.5 1.1-4.5 3.1-2.3l1.5 1.8Z"/></symbol>
-<symbol id="undo" viewBox="0 0 24 24"><path d="m9 5-6 6 6 6m-6-6h11c4.7 0 6.5 2.8 6.5 7"/></symbol>
-<symbol id="redo" viewBox="0 0 24 24"><path d="m15 5 6 6-6 6m6-6H10c-4.7 0-6.5 2.8-6.5 7"/></symbol>
-<symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1.1 13.3q.2 2 2 2h7.8q1.8 0 2-2L19 6M10 10v7m4-7v7"/></symbol>
-<symbol id="download" viewBox="0 0 24 24"><path d="M12 2.5V15m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
 <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
-<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
-<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
-<symbol id="line" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><circle cx="10.2" cy="10.2" r="6.8"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
 </defs></svg>
-<main id="app">
+<main id="app" class="viewer">
  <div id="underlay"></div><img id="fallback" alt=""><canvas id="room" aria-hidden="true"></canvas>
  <div id="motes" aria-hidden="true"></div>
- <button id="kitty" aria-label="摸摸橘猫" tabindex="0"></button>
+ <button id="kitty" aria-label="Pet the cat" data-zh-aria-label="摸摸橘猫" tabindex="0"></button>
  <div id="surface">
-   <div id="porcelain"></div><div id="guide"></div>
-   <canvas id="ink" width="2700" height="1500" aria-label="白板书写区域" role="img"></canvas>
-   <canvas id="wet" width="2700" height="1500"></canvas>
-   <img id="sketch" src="assets/invitation.svg" draggable="false" alt="">
- </div>
- <button id="enter" aria-label="走近白板，开始书写"><span class="pill dark"><svg><use href="#pen"/></svg><span>走近白板</span></span></button>
- <div id="paper" hidden aria-label="在白板上写字或用双指缩放" tabindex="0"></div>
- <div id="pointer"></div>
- <div id="intro">
-   <h1><img src="assets/plum.svg" alt="">梅花茶舍</h1>
-   <div class="buttons">
-     <button class="pill library" aria-label="打开白板簿"><svg><use href="#book"/></svg>白板簿</button>
-     <button class="pill circle" id="fullscreen" title="全屏" aria-label="全屏"><svg><use href="#full"/></svg></button>
+   <div id="porcelain"></div>
+   <img id="posted" src="board.png" alt="Whiteboard" aria-label="Whiteboard" data-zh-aria-label="白板" hidden>
+   <div id="sketch" aria-hidden="true">
+     <img src="assets/invitation.svg" draggable="false" alt="">
+     <svg class="greeting" viewBox="0 0 1800 1000">
+       <g class="en-only" transform="translate(414 466) rotate(-2 480 0) scale(1.21)">
+         <!-- Hand-lettered "Time for tea?" -->
+         <path d="M3-35Q41-41 95-37M52-38Q42 17 43 57M92-3Q88 19 88 42Q89 55 100 44M95-34l-1 3M121-6Q123 3 119 46C136-18 164-22 155 43C175-17 199-25 193 22Q188 53 207 41M224 22C279 20 262-19 241-6C211 14 220 68 267 38"/>
+         <path d="M310 55Q321-70 364-38M300 6Q332 1 349 3M378-4C349 4 344 52 377 46C412 41 410-17 375-3M424-7Q429 13 422 46Q435-10 464-4"/>
+         <path d="M537-38Q516 80 556 36M503-3L561-8M568 23C625 18 603-21 582-3C556 19 566 68 611 39M669 2C645-24 611 43 635 46C648 48 661 27 671-6Q661 64 684 40M707-22C722-56 785-53 778-20C773 3 733-4 736 24"/>
+         <circle cx="735" cy="52" r="4.7" stroke-width="2.5" fill="#403637"/>
+       </g>
+       <text class="zh-only" x="900" y="524" text-anchor="middle" transform="rotate(-2 900 465)">来喝杯茶吧</text>
+       <path d="M737 588Q965 555 1218 568Q1137 575 1090 588" stroke="#cb5536"/>
+     </svg>
    </div>
  </div>
- <section id="editor" hidden aria-label="书写工具">
+ <button id="enter" aria-label="View board" data-zh-aria-label="查看白板"><span class="pill dark"><svg><use href="#expand"/></svg><span data-zh="查看白板">View board</span></span></button>
+ <div id="paper" hidden aria-label="Drag or pinch to explore the board" data-zh-aria-label="拖动或双指缩放白板" tabindex="0"></div>
+
+ <div id="intro">
+   <h1><img src="assets/plum.svg" alt=""><span data-zh="梅花茶舍">Plum Blossom Teahouse</span></h1>
+   <div class="buttons">
+     <button class="pill" id="language" type="button" lang="zh-CN" aria-label="Switch to Chinese">中文</button>
+     <a class="pill circle" id="owner" href="https://plum-study-b7q4.hawkdove.chatgpt.site/" referrerpolicy="no-referrer" aria-label="Owner sign-in" data-zh-aria-label="仅限主人登录" title="Owner sign-in" data-zh-title="仅限主人登录"><svg><use href="#lock"/></svg></a>
+     <button class="pill circle" id="fullscreen" title="Full screen" data-zh-title="全屏" aria-label="Full screen" data-zh-aria-label="全屏"><svg><use href="#full"/></svg></button>
+   </div>
+ </div>
+ <section id="editor" hidden aria-label="Board viewer" data-zh-aria-label="白板视图">
     <div id="editorTop">
-      <button id="return" class="pill"><svg><use href="#back"/></svg>回到茶舍</button>
-      <div id="pageInfo" class="pill"><button class="library" title="打开白板簿"><svg><use href="#book"/></svg><strong id="pageName">白板 1</strong></button><span id="sync">本机已保存</span></div>
+      <button id="return" class="pill" aria-label="Teahouse" data-zh-aria-label="回到茶舍"><svg><use href="#back"/></svg><span data-zh="回到茶舍">Teahouse</span></button>
+      <div id="pageInfo" class="pill"><svg><use href="#lock"/></svg><span data-zh="只读">View only</span></div>
       <div class="buttons">
-       <div id="zoom" class="pill"><button id="minusZoom" aria-label="缩小" title="缩小"><svg><use href="#minus"/></svg></button><button id="ratio" title="还原大小">100%</button><button id="plusZoom" aria-label="放大" title="放大"><svg><use href="#plus"/></svg></button></div>
-       <button id="export" aria-label="导出图片" title="导出 PNG 图片" class="pill"><svg><use href="#download"/></svg><span>导出</span></button>
+       <div id="zoom" class="pill"><button id="minusZoom" aria-label="Zoom out" data-zh-aria-label="缩小" title="Zoom out" data-zh-title="缩小"><svg><use href="#minus"/></svg></button><button id="ratio" title="Fit to screen" data-zh-title="还原大小">100%</button><button id="plusZoom" aria-label="Zoom in" data-zh-aria-label="放大" title="Zoom in" data-zh-title="放大"><svg><use href="#plus"/></svg></button></div>
       </div>
     </div>
-    <div id="dock" class="panel">
-       <div class="group" id="tools">
-        <button data-tool="pen" title="白板笔 (P)" aria-label="白板笔" aria-pressed="true"><svg><use href="#marker"/></svg></button>
-        <button data-tool="eraser" title="板擦 (E)" aria-label="板擦" aria-pressed="false"><svg><use href="#rubber"/></svg></button>
-        <button data-tool="text" title="输入文字 (T)" aria-label="输入文字" aria-pressed="false"><svg><use href="#letter"/></svg></button>
-        <button data-tool="pan" title="移动白板 (H)" aria-label="移动白板" aria-pressed="false"><svg><use href="#hand"/></svg></button>
-       </div>
-       <i class="sep"></i><div id="inks" class="group"></div>
-       <div id="thick"><button id="widthBtn" aria-label="调整粗细" aria-expanded="false" title="调整粗细"><i></i></button>
-        <div id="widths" class="panel" hidden></div>
-       </div>
-       <i class="sep"></i>
-       <div class="group" id="commands">
-         <button id="undoBtn" title="撤销 (Ctrl / ⌘ Z)" aria-label="撤销"><svg><use href="#undo"/></svg></button>
-         <button id="redoBtn" title="重做 (Ctrl / ⌘ Shift Z)" aria-label="重做"><svg><use href="#redo"/></svg></button>
-         <button id="pattern" title="切换点阵、横线或空白" aria-label="切换白板底纹"><svg><use href="#line"/></svg></button>
-         <button id="clear" title="清空白板" aria-label="清空白板"><svg><use href="#trash"/></svg></button>
-       </div>
-    </div>
  </section>
- <div id="textBox" class="panel" hidden><textarea autocorrect="off" placeholder="在这里输入…" aria-label="白板文字" rows="2" maxlength="2000"></textarea><div><button id="textCancel">取消</button><button id="textDone" class="dark">写上去</button></div></div>
- <dialog id="notebook" class="panel">
-  <div class="title"><h2>白板簿</h2><button class="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
-  <div id="pages"></div>
-  <footer><span>保存在当前浏览器中</span><button id="new" class="pill dark"><svg><use href="#plus"/></svg>新白板</button></footer>
- </dialog>
- <dialog id="confirmBox" class="panel">
-   <form method="dialog"><h2 id="question"></h2><p id="consequence"></p><footer><button class="cancel" value="no" autofocus>取消</button><button class="pill dark" value="yes" id="confirmYes">确认</button></footer></form>
- </dialog>
  <div id="message" role="status" aria-live="polite"></div>
 </main>
-<script src="room.js"></script><script src="camera.js"></script><script src="board.js"></script>
+<script src="language.js?v=3"></script><script src="room.js"></script><script src="camera.js?v=3"></script><script src="board.js?v=3"></script>
 </body></html>
