@@ -299,14 +299,8 @@ html:lang(en) #intro h1{font-family:Georgia,'Times New Roman',serif;letter-spaci
 
 #sketch>.greeting{color:#42648a;stroke:currentColor;stroke-width:6.5px;opacity:.84}
 #sketch>.greeting text{fill:currentColor}
-#intro .tools #desk[aria-pressed=true]{background:#eee4dc}
 #enter>span{font-weight:500;font-size:14px;height:39px;border-radius:23px;padding:0 16px}
-#office{position:absolute;z-index:2;cursor:zoom-in}
-#office:active{transform:none}
-#backRoom{position:absolute;bottom:calc(26px + var(--sb));z-index:5;left:50%;translate:-50% 0}
-#app.study #enter{opacity:0;pointer-events:none}
 #intro h1,#intro .tools{box-shadow:0 3px 15px #23201e12,0 1px 2px #24201b12}
-#app:not(.rendered) #desk{visibility:hidden}
 @media(max-width:351px){
  #intro .tools #language{min-width:34px;padding:0 3px;font-size:12px}
  #intro .tools .circle,#intro .tools .library{width:33px}

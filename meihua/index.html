@@ -4,11 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e1deda">
 <title data-zh="梅花茶舍">Plum Blossom Teahouse</title>
-<meta name="description" data-zh-content="走进梅花茶舍，看看白板上的留言，探索屏风另一侧的书桌。" content="Step into the Plum Blossom Teahouse, read the board and explore the desk beyond the folding screen.">
+<meta name="description" data-zh-content="走进梅花茶舍，看看白板上的留言。" content="Step into the Plum Blossom Teahouse and read the whiteboard.">
 <link rel="icon" href="assets/bloom.svg">
 <link rel="preload" href="assets/room.bin?v=5" as="fetch" crossorigin>
 <link rel="preload" as="image" href="assets/finishes.webp?v=5">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" id="icons"><defs>
@@ -19,12 +19,10 @@
 <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
 <symbol id="lock" viewBox="0 0 24 24"><path d="M7.3 10V7.45a4.7 4.7 0 1 1 9.4 0V10M4.45 12.3c0-1.55.77-2.48 2.38-2.48h10.34c1.65 0 2.38.93 2.38 2.48v5.96c0 1.84-2.58 2.83-7.55 2.83s-7.55-.99-7.55-2.83Z" fill="none" stroke="#422d23" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/><circle cx="12" cy="14.3" r="1.58" fill="#b53727"/><path d="M12 15v2.25" fill="none" stroke="#b53727" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.88"/></symbol>
 <symbol id="expand" viewBox="0 0 24 24"><path d="M16.35 16.3l4.83 4.83M17.95 10.5a7.45 7.45 0 1 1-14.9 0 7.45 7.45 0 1 1 14.9 0Z" fill="none" stroke="#422d23" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/><path d="M7.42 10.45h6.1m-3.05-3.1v6.2" fill="none" stroke="#b53727" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85"/></symbol>
-<symbol id="deskIcon" viewBox="0 0 24 24"><path d="M4.5 3.8h15a1.7 1.7 0 0 1 1.7 1.7v9a1.7 1.7 0 0 1-1.7 1.7h-15a1.7 1.7 0 0 1-1.7-1.7v-9a1.7 1.7 0 0 1 1.7-1.7ZM9 20.2h6M12 16.2v3.9" stroke-width="1.65"/><circle cx="17.7" cy="12.8" r="1.18" stroke="none" fill="#b34037"/></symbol></defs></svg>
+</defs></svg>
 <main id="app" class="viewer">
  <canvas id="room" aria-hidden="true"></canvas>
  <div id="curtain" aria-hidden="true"><img src="assets/plum.svg?v=5" alt=""></div>
- <button id="office" type="button" aria-label="Look past the screen" data-zh-aria-label="看看屏风后面" title="Desk view" data-zh-title="查看书桌" hidden></button>
- <button id="backRoom" class="pill" type="button" hidden><svg><use href="#back"/></svg><span data-zh="回到茶舍">Back to room</span></button>
  <div id="surface">
    <div id="porcelain"></div>
    <img id="posted" src="board.png" alt="Whiteboard" aria-label="Whiteboard" data-zh-aria-label="白板" hidden>
@@ -48,7 +46,6 @@
  <div id="intro">
    <h1><img src="assets/plum.svg?v=5" alt=""><span data-zh="梅花茶舍">Plum Blossom Teahouse</span></h1>
    <div class="buttons tools">
-     <button class="pill circle" type="button" id="desk" aria-pressed="false" aria-label="Desk view" title="Desk view"><svg><use href="#deskIcon"/></svg></button>
      <button class="pill" id="language" type="button" lang="zh-CN" aria-label="Switch to Chinese">中文</button>
      <a class="pill circle" id="owner" href="https://plum-study-b7q4.hawkdove.chatgpt.site/" referrerpolicy="no-referrer" aria-label="Owner sign-in" data-zh-aria-label="仅限主人登录" title="Owner sign-in" data-zh-title="仅限主人登录"><svg><use href="#lock"/></svg></a>
      <button class="pill circle" id="fullscreen" title="Full screen" data-zh-title="全屏" aria-label="Full screen" data-zh-aria-label="全屏"><svg><use href="#full"/></svg></button>
@@ -65,5 +62,5 @@
  </section>
  <div id="message" role="status" aria-live="polite"></div>
 </main>
-<script src="language.js?v=5"></script><script src="room.js?v=5"></script><script src="camera.js?v=5"></script><script src="board.js?v=5"></script>
+<script src="language.js?v=5"></script><script src="room.js?v=5"></script><script src="camera.js?v=6"></script><script src="board.js?v=5"></script>
 </body></html>

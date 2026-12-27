@@ -11,26 +11,6 @@ let focused=false,travel=false,progress=0,fov=1,px=0,py=0;
 let sway=0,lift=0,aimX=0,aimY=0,gestureStart;
 let movingAt=0,timeline=0,previous=0,scheduled=0,quality=1;
 
-const desk=$('#desk'),office=$('#office'),backRoom=$('#backRoom');
-let angle=0,deskTarget=0,deskTime=0,deskStart=0,deskMoving=false;
-function deskURL(open){
- const u=new URL(location.href);
- if(open)u.searchParams.set('view','desk');else u.searchParams.delete('view');
- try{history.replaceState(null,'',u)}catch{}
-}
-function setDesk(open,instant=false){
- if(travel||focused)return;
- deskTarget=open?1:0;deskStart=instant?deskTarget:angle;deskTime=performance.now();deskMoving=!instant;
- if(instant)angle=deskTarget;else deskURL(open);
- desk.setAttribute('aria-pressed',String(open));desk.querySelector('use').setAttribute('href',open?'#back':'#deskIcon');
- app.classList.toggle('study',open);entry.inert=true;
- backRoom.hidden=!open;office.hidden=true;syncDeskLabel();
- aimX=lift=aimY=sway=0;requestFrame();
-}
-function syncDeskLabel(){
- desk.title=desk.getAttribute('aria-pressed')==='true'?tr('Back to room','回到茶舍'):tr('Desk view','查看书桌');
- desk.setAttribute('aria-label',desk.title)
-}
 function put(el,x,y,w,h){
  el.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';
 }
@@ -70,13 +50,13 @@ function camera(){
  const {w,h,tall,ratio}=layout,t=progress;
  const walk=smooth((t-.095)/.905),step=smooth(t/.52),square=smooth((t-.45)/.55);
  // Entrance lens and position calibrated to the horizontal reference.
- const q=angle,refX=.222*tall,refY=.045*tall;
- const eye=[lerp(lerp(lerp(refX,2.103,q),-.152,step),.704,square)+sway*(1-step),
-    lerp(lerp(refY,.28,q),2.13,walk),lerp(1.54-.003*tall+.011*q,1.271,walk)+.077*Math.sin(t*Math.PI)+lift*(1-step)];
+ const refX=.222*tall,refY=.045*tall;
+ const eye=[lerp(lerp(refX,-.152,step),.704,square)+sway*(1-step),
+    lerp(refY,2.13,walk),lerp(1.54-.003*tall,1.271,walk)+.077*Math.sin(t*Math.PI)+lift*(1-step)];
  const yaw=lerp(.532,.376,tall),pitch=lerp(.088,.221,tall);
- const tx=lerp(lerp(refX+Math.sin(yaw)*2.43,3.396+.33*tall,q),.704,smooth(t/.91));
- const ty=lerp(lerp(refY+Math.cos(yaw)*2.43,1.895+.165*tall,q),3.196,walk);
- const tz=lerp(lerp(1.54-.003*tall-2.43*Math.tan(pitch),.848+.014*tall,q),1.271,smooth(t/.81));
+ const tx=lerp(refX+Math.sin(yaw)*2.43,.704,smooth(t/.91));
+ const ty=lerp(refY+Math.cos(yaw)*2.43,3.196,walk);
+ const tz=lerp(1.54-.003*tall-2.43*Math.tan(pitch),1.271,smooth(t/.81));
  const dx=tx-eye[0],dy=ty-eye[1],dz=tz-eye[2],r=Math.hypot(dx,dy),l=Math.hypot(r,dz);
  const basis=[dy/r,-dx/r,0,-dx*dz/(r*l),-dy*dz/(r*l),r/l,dx/l,dy/l,dz/l];
  const width=baseScale*W*fov,height=width/1.8;
@@ -84,31 +64,22 @@ function camera(){
  py=clamp(py,-(height-baseScale*H)/2,(height-baseScale*H)/2);
  boardBox={left:fit.x+px-width/2,top:fit.y+py-height/2,width,height,scale:width/W};
  const wide=clamp((ratio-4/3)/.58,0,1);
- const horizontal=lerp(lerp(Math.min(1245/1536-.134*wide,1.37/ratio),Math.min(1.31,.887/ratio),tall),lerp(Math.min(.795,1.28/ratio),1.302,tall),q);
+ const horizontal=lerp(Math.min(1245/1536-.134*wide,1.37/ratio),Math.min(1.31,.887/ratio),tall);
  const f=lerp(w*horizontal,width*(3.196-eye[1])/1.692,smooth((t-.18)/.82));
- const cx=lerp(w*.5,fit.x+px,walk),cy=lerp(h*(.5-.061*wide*(1-q)-.066*tall*(1-q)),fit.y+py,walk);
+ const cx=lerp(w*.5,fit.x+px,walk),cy=lerp(h*(.5-.061*wide-.066*tall),fit.y+py,walk);
  return {eye,basis,w,h,f,cx,cy,fade:smooth((t-.4)/.6)}
 }
-function project(c,x,y,z,raw=false){
+function project(c,x,y,z){
  const R=c.basis; x-=c.eye[0];y-=c.eye[1];z-=c.eye[2];
  const d=x*R[6]+y*R[7]+z*R[8];
  const u=c.cx*d+c.f*(R[0]*x+R[1]*y);
  const v=c.cy*d-c.f*(R[3]*x+R[4]*y+R[5]*z);
- return raw?[u,v,d]:[u/d,v/d,d];
+ return [u,v,d];
 }
 function frameUI(c){
- const [dx,dy]=project(c,4.081,2.46,1.249);
- const [lx,ly]=project(c,3.77,2.613,.679);
- const start=Math.max(c.w*.76,Math.min(dx,lx)-4);
- put(office,start,dy-22,Math.max(0,c.w-start),Math.max(2,ly-dy+50));
- office.hidden=focused||travel||deskMoving||angle>0||start>c.w-17;
- board.style.opacity=1-smooth((angle-.05)/.24);
- if(angle>.32){entry.style.visibility='hidden';board.style.visibility='hidden';return}
- entry.style.visibility='';board.style.visibility='';
-
  // Project all four corners from the same camera used by the 3D renderer.
- const origin=project(c,-.142,3.196,1.741,true);
- const axisX=project(c,1.550,3.196,1.741,true),axisY=project(c,-.142,3.196,.801,true);
+ const origin=project(c,-.142,3.196,1.741);
+ const axisX=project(c,1.550,3.196,1.741),axisY=project(c,-.142,3.196,.801);
  const [a,d,g]=axisX.map((v,i)=>(v-origin[i])/W/origin[2]);
  const [b,e,h]=axisY.map((v,i)=>(v-origin[i])/H/origin[2]);
  const j=origin[0]/origin[2],k=origin[1]/origin[2];
@@ -141,12 +112,7 @@ function loop(now){
  scheduled=0;
  const dt=clamp(now-previous,1,100);previous=now;
  let changing=false;
- if(deskMoving){
-  const n=reduced.matches?1:clamp((now-deskTime)/1350,0,1);
-  angle=lerp(deskStart,deskTarget,smooth(n));
-  if(n===1){deskMoving=false;entry.inert=angle>0}
-  changing=true;
- }else if(travel){
+ if(travel){
   const n=clamp((now-movingAt)/timeline,0,1);
   progress=focused?n:1-n;
   if(!focused){const s=smooth(progress);fov=lerp(1,startView.fov,s);px=startView.px*s;py=startView.py*s}
@@ -161,7 +127,7 @@ function loop(now){
  const q=!engine||engine.gpu?1:changing?Math.min(.85,Math.sqrt(398000/Math.min(2250000,layout.w*layout.h*2.4))):1;
  if(quality!==q){quality=q;resizeRoom();changing=true}
  if(changing)renderView();
- if(travel||deskMoving||changing)requestFrame();
+ if(travel||changing)requestFrame();
 }
 let startView;
 function finishTravel(){
@@ -178,7 +144,6 @@ function finishTravel(){
 }
 function travelTo(inside){
  if(travel||focused===inside)return;
- if(angle||deskMoving){deskURL(false);angle=deskTarget=0;deskMoving=false;app.classList.remove('study');backRoom.hidden=true;desk.setAttribute('aria-pressed','false');desk.querySelector('use').setAttribute('href','#deskIcon');syncDeskLabel()}
  document.activeElement?.blur();travel=true;focused=inside;
  if(inside){fov=startZoom();px=py=0;aimX=sway;aimY=lift}
  startView={fov,px,py};
@@ -204,14 +169,8 @@ function controls(){
   }catch{app.classList.toggle('zen');sync()}
  };
 
- desk.onclick=()=>setDesk(!deskTarget);
- office.onclick=()=>setDesk(true);backRoom.onclick=()=>setDesk(false);
- window.addEventListener('tealanguage',syncDeskLabel);syncDeskLabel();
- document.addEventListener('keydown',e=>{
-   if(e.key==='Escape'&&deskTarget&&!$('dialog[open]')){e.stopImmediatePropagation();setDesk(false);desk.focus({preventScroll:true})}
- },true);
  entry.onclick=()=>travelTo(true);
- const free=()=>!travel&&!deskMoving&&!focused&&!reduced.matches&&!$('dialog[open]');
+ const free=()=>!travel&&!focused&&!reduced.matches&&!$('dialog[open]');
  app.addEventListener('pointerdown',e=>{
   if(!free()||e.target.closest('button,a,input,dialog,#intro'))return;
   gestureStart=[e.clientX,e.clientY,sway,lift];app.setPointerCapture(e.pointerId)
@@ -245,11 +204,10 @@ function initRoom(){
    try{engine=Studio.hardware(room,mesh)}catch(e){console.warn('Switching to CPU 3D',e)}
    if(!engine)cpu();
    else room.addEventListener('webglcontextlost',e=>{e.preventDefault();cpu()},{once:true});
-   if(new URLSearchParams(location.search).get('view')==='desk')setDesk(true,true);
    sizeLayout();requestFrame();
    app.classList.add('rendered');
   }catch(e){
-   console.error(e);app.classList.add('simplified','rendered');desk.hidden=office.hidden=true;
+   console.error(e);app.classList.add('simplified','rendered');
    toast(tr('Room unavailable. The board is still accessible.','场景未加载，仍可使用白板。'),4000)
   }
  }
