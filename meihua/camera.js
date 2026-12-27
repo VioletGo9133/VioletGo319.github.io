@@ -71,7 +71,7 @@ function put(el,x,y,w,h){
 }
 function loadModel(){
  const model=scene;
- const url='assets/'+(model===ROOM.tall?'tall':'study')+'.webp';
+ const url=model===ROOM.tall?'assets/tall.webp':'assets/study.webp?v=10';
  loaded=false;fallback.hidden=false;room.hidden=true;
  fallback.src=url;fallback.width=scene.w;fallback.height=scene.h;
  $('#underlay').style.backgroundImage='url('+url+')';
@@ -87,11 +87,85 @@ function loadModel(){
     idxCount=indices.length;
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(surface),gl.STATIC_DRAW);
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+    // Prefilter the high-resolution screen artwork for smaller displays and older GPUs.
+    let source=img;
+    const limit=gl.getParameter(gl.MAX_TEXTURE_SIZE);
+    if(img.naturalWidth>Math.min(limit,Math.max(model.w,room.width*1.5))){
+     source=document.createElement("canvas");
+     source.width=Math.min(limit,model.w);source.height=Math.round(source.width*model.h/model.w);
+     const ctx=source.getContext("2d");ctx.imageSmoothingQuality="high";
+     ctx.drawImage(img,0,0,source.width,source.height);
+    }
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
     loaded=true;room.hidden=false;fallback.hidden=true;renderView()
    }catch(e){console.warn('Scene loading:',e.message);gl=null;room.hidden=true;fallback.hidden=false;renderView()}
  };
  img.src=url
+}
+// Store the crop as a fraction so rotation and fullscreen changes preserve the view.
+const roomScroll=$('#roomScroll');
+const crops=new Map();
+let swipe=null,skipTap=false;
+function positionRoom(){
+ const {bw,bh,w,h,x,y}=layout;
+ const sx=bw/scene.w,sy=bh/scene.h;
+ const [cx,cy,cw,ch]=scene.cat;
+ put(kitty,x+(cx-cw/2)*sx,y+(cy-ch/2)*sy,cw*sx,ch*sy);
+ layout.viewMatrix=mul([sx,0,x,0,sy,y,0,0,1],scene.H);
+ roomScroll.hidden=bh-h<1;
+ if(!roomScroll.hidden)roomScroll.value=String(Math.round(-100*y/(bh-h)));
+}
+function panRoom(x,y){
+ const {w,h,bw,bh}=layout;
+ const dx=Math.max(0,bw-w),dy=Math.max(0,bh-h);
+ layout.x=clamp(x,-dx,0);layout.y=clamp(y,-dy,0);
+ const crop=crops.get(scene)||{};
+ if(dx>=1)crop.x=-layout.x/dx;
+ if(dy>=1)crop.y=-layout.y/dy;
+ crops.set(scene,crop);
+ positionRoom();
+ renderView();
+}
+function setupRoomPan(){
+ roomScroll.oninput=()=>panRoom(layout.x,(layout.h-layout.bh)*roomScroll.valueAsNumber/100);
+ function stop(){
+  swipe=null;
+  app.classList.remove('panning');
+ }
+ app.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  skipTap=false;
+  if(travel||focused||layout.bw-layout.w<1&&layout.bh-layout.h<1)return;
+  if(e.target!==app&&!entry.contains(e.target)&&!kitty.contains(e.target))return;
+  swipe={id:e.pointerId,x:e.clientX,y:e.clientY};
+ });
+ app.addEventListener('pointermove',e=>{
+  if(!swipe||swipe.id!==e.pointerId||focused||travel)return;
+  const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;
+  if(!skipTap){
+   if(Math.hypot(dx,dy)<7)return;
+   // Change capture only after the threshold so a normal tap still reaches the board.
+   skipTap=true;
+   app.setPointerCapture(e.pointerId);
+   app.classList.add('panning');
+  }
+  swipe.x=e.clientX;swipe.y=e.clientY;
+  panRoom(layout.x+dx,layout.y+dy);
+ });
+ for(const event of ['pointerup','pointercancel','lostpointercapture']){
+  app.addEventListener(event,e=>{
+   if(swipe?.id!==e.pointerId)return;
+   // Touch capture transfers from the tapped child to the room during a drag.
+   if(event==='lostpointercapture'&&e.target!==app)return;
+   stop();
+  });
+ }
+ window.addEventListener('blur',stop);
+ app.addEventListener('click',e=>{
+  if(skipTap&&e.detail>0&&(entry.contains(e.target)||kitty.contains(e.target))){
+   e.preventDefault();e.stopPropagation();
+  }
+ },true);
 }
 function computeLayout(){
  const w=app.clientWidth,h=app.clientHeight,ratio=w/h;
@@ -106,21 +180,25 @@ function computeLayout(){
    x=-Math.min((bw-w)*.14,20*bw/scene.w);
    y=-(bh-h)*.541;
  }
- const sx=bw/scene.w,sy=bh/scene.h;
- const [cx,cy,cw,ch]=scene.cat;
- put(kitty,x+(cx-cw/2)*sx,y+(cy-ch/2)*sy,cw*sx,ch*sy);
- const viewMatrix=mul([sx,0,x,0,sy,y,0,0,1],scene.H);
+ const crop=crops.get(scene);
+ if(crop?.x!=null)x=(w-bw)*crop.x;
+ if(crop?.y!=null)y=(h-bh)*crop.y;
  const previous=layout;
- const safeTop=parseFloat(getComputedStyle(app).paddingTop)||0,safeBottom=parseFloat(getComputedStyle(app).paddingBottom)||0;
+ const sideTools=h>=260&&h<550&&w>=500&&ratio>=1.5;
+ app.classList.toggle('side-tools',sideTools);
+ const style=getComputedStyle(app);
+ const safeTop=parseFloat(style.paddingTop)||0,safeBottom=parseFloat(style.paddingBottom)||0;
+ const cutout=Math.max(parseFloat(style.paddingLeft)||0,parseFloat(style.paddingRight)||0);
  const tight=w<720||h<550;
  // Keep the frame and tray clear of the top controls and the private drawing dock.
  const dock=app.classList.contains('viewer')?0:(w<690&&h>=490?128:h<550?54:81);
- const mt=(tight?68:93)+safeTop,mb=(tight?60:78)+safeBottom+dock;
- const gap=clamp(.041*w,17,70);
+ const mt=(sideTools?18:tight?68:93)+safeTop,mb=(sideTools?36:tight?60:78)+safeBottom+dock;
+ const gap=sideTools?cutout+75:clamp(.041*w,17,70);
  const width=Math.max(1,w-2*gap),height=Math.max(1,h-mt-mb);
  baseScale=Math.min(width/W,height/H);
  fit={x:w/2,y:mt+height/2,top:mt,bottom:mt+height,width,height};
- layout={w,h,bw,bh,x,y,viewMatrix};
+ layout={w,h,bw,bh,x,y};
+ positionRoom();
  const dpr=Math.min(2,window.devicePixelRatio||1);
  if(gl){room.width=Math.round(w*dpr);room.height=Math.round(h*dpr);gl.viewport(0,0,room.width,room.height)}
  if(scene!==old)loadModel();
@@ -176,9 +254,28 @@ function startZoom(){
  if(layout.w/layout.h>=.82||app.classList.contains('published'))return 1;
  return clamp(Math.round(fit.height*.64/(H*baseScale)*4)/4,1.25,2);
 }
+// The room's manual toggle targets the document. The board owns only #app.
+const fullscreenTarget=()=>document.fullscreenElement||document.webkitFullscreenElement;
+async function enterScreen(element){
+ if(element.requestFullscreen)return element.requestFullscreen({navigationUI:'hide'});
+ if(element.webkitRequestFullscreen)return element.webkitRequestFullscreen();
+ throw new Error('Fullscreen unavailable');
+}
+async function exitScreen(){
+ return (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+}
+function syncBoardScreen(inside){
+ if(inside){
+  // Stay in the initiating user gesture. If denied, the fixed app still fills the viewport.
+  if(!fullscreenTarget()&&!app.classList.contains('zen'))enterScreen(app).catch(()=>{});
+ }else if(fullscreenTarget()===app){
+  exitScreen().catch(()=>{});
+ }
+}
 function travelTo(inside){
  if(travel||focused===inside)return;
  document.activeElement?.blur();travel=true;focused=inside;
+ syncBoardScreen(inside);
  if(inside){fov=startZoom();px=py=0}
  app.classList.toggle('inside',inside);app.classList.add('moving');
  $('#editor').hidden=false;
@@ -205,7 +302,7 @@ function travelTo(inside){
  requestAnimationFrame(tick)
 }
 function initRoom(){
- startGL();computeLayout();
+ startGL();computeLayout();setupRoomPan();
  new ResizeObserver(computeLayout).observe(app);
  room.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;room.hidden=true;fallback.hidden=false;renderView()});
  room.addEventListener('webglcontextrestored',()=>{startGL();loadModel();computeLayout()});
@@ -219,17 +316,22 @@ function initRoom(){
  };
  const full=$('#fullscreen');
  function sync(){
-   let active=document.fullscreenElement||document.webkitFullscreenElement||app.classList.contains('zen');
+   const active=fullscreenTarget()||app.classList.contains('zen');
    full.title=active?tr('Exit full screen','退出全屏'):tr('Full screen','全屏');full.setAttribute('aria-label',full.title);full.querySelector('use').setAttribute('href',active?'#exitfull':'#full');
  }
  window.addEventListener('tealanguage',sync);sync();
  function zen(){app.classList.toggle('zen');sync()}
- document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);
+ function changed(){
+  // A late native transition can complete after a quick return to the room.
+  if(!focused)syncBoardScreen(false);
+  sync();
+ }
+ document.addEventListener('fullscreenchange',changed);document.addEventListener('webkitfullscreenchange',changed);
  full.onclick=async()=>{
    try{
     if(app.classList.contains('zen'))return zen();
-    if(document.fullscreenElement||document.webkitFullscreenElement)await(document.exitFullscreen||document.webkitExitFullscreen).call(document);
-    else await(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement)
+    if(fullscreenTarget())await exitScreen();
+    else await enterScreen(document.documentElement);
    }catch{zen()}
  }
 }

@@ -7,8 +7,8 @@
 <meta name="description" data-zh-content="走进梅花茶舍，看看白板上的留言，陪橘猫坐一会儿。" content="Step into the Plum Blossom Teahouse, read the board and spend a quiet moment with the cat.">
 <link rel="icon" type="image/svg+xml" href="assets/bloom.svg?v=7">
 <link rel="preload" media="(max-aspect-ratio: 109/100)" href="assets/tall.webp" as="image">
-<link rel="preload" media="(min-aspect-ratio: 109/100)" href="assets/study.webp" as="image">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="preload" media="(min-aspect-ratio: 109/100)" href="assets/study.webp?v=10" as="image">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" id="icons"><defs>
@@ -42,6 +42,7 @@
  <button id="enter" aria-label="View board" data-zh-aria-label="查看白板"><span class="pill"><svg><use href="#expand"/></svg><span data-zh="查看白板">View board</span></span></button>
  <div id="paper" hidden aria-label="Drag or pinch to explore the board" data-zh-aria-label="拖动或双指缩放白板" tabindex="0"></div>
 
+ <input id="roomScroll" type="range" min="0" max="100" step="1" value="50" hidden aria-orientation="vertical" aria-label="Pan room up or down" data-zh-aria-label="上下移动茶舍视角">
  <div id="intro">
    <h1><img src="assets/plum.svg?v=7" alt=""><span data-zh="梅花茶舍">Plum Blossom Teahouse</span></h1>
    <div class="buttons">
@@ -61,5 +62,5 @@
  </section>
  <div id="message" role="status" aria-live="polite"></div>
 </main>
-<script src="language.js?v=7"></script><script src="room.js?v=7"></script><script src="camera.js?v=8"></script><script src="board.js?v=7"></script>
+<script src="language.js?v=7"></script><script src="room.js?v=7"></script><script src="camera.js?v=10"></script><script src="board.js?v=7"></script>
 </body></html>

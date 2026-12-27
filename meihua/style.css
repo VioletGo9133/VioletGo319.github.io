@@ -329,3 +329,45 @@ html:lang(en) {font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 .shelf button:is(:hover,:focus-visible) i{transform:translateY(-4px)}
 .shelf button[aria-pressed=true] i{transform:translateY(-3px);box-shadow:0 4px 5px #2b1b0a80}
 @media(max-height:549px){.shelf{--barrel:8px}#frame{--rail:7px}}
+
+/* Keep navigation fixed while the cropped room moves underneath. */
+#app:not(.inside) :is(#enter,#kitty){touch-action:none}
+#app.panning,#app.panning :is(#enter,#kitty){cursor:grabbing}
+#roomScroll{
+ position:absolute;right:max(5px,env(safe-area-inset-right));top:50%;translate:0 -50%;z-index:4;
+ margin:0;padding:0;border:0;width:44px;height:clamp(82px,30vh,118px);cursor:ns-resize;
+ writing-mode:vertical-lr;direction:ltr;appearance:none;-webkit-appearance:none;touch-action:none;
+ background:linear-gradient(#44241e66,#44241e66) center/4px 100% no-repeat;
+ filter:drop-shadow(0 1px 3px #31100040);
+}
+#roomScroll:focus-visible{outline:2px solid #fff8ed;outline-offset:2px;border-radius:16px}
+#roomScroll::-webkit-slider-thumb{
+ appearance:none;-webkit-appearance:none;width:16px;height:30px;border-radius:10px;
+ background:linear-gradient(#694132,#694132) center 44%/8px 1.5px no-repeat,linear-gradient(#694132,#694132) center 56%/8px 1.5px no-repeat,#fff7e9ed;
+}
+#roomScroll::-moz-range-thumb{
+ width:16px;height:30px;border-radius:10px;border:none;
+ background:linear-gradient(#694132,#694132) center 44%/8px 1.5px no-repeat,linear-gradient(#694132,#694132) center 56%/8px 1.5px no-repeat,#fff7e9ed;
+}
+#app:is(.inside,.moving) #roomScroll{visibility:hidden}
+
+/* On short landscape screens place tools beside the board, not above the writing area. */
+.viewer #editorTop #pageInfo{width:auto;padding-inline:11px;white-space:nowrap}
+#app.side-tools{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.side-tools #editorTop{
+ flex-direction:column;align-items:flex-start;gap:7px;
+ left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));
+ top:calc(var(--st) + 16px);
+}
+#app.side-tools #editorTop :is(#return,#pageInfo,#export,#publish){
+ width:40px;height:40px;margin:0;padding:0;gap:0;
+}
+.side-tools #editorTop #return span,.side-tools #editorTop #sync{display:none}
+.side-tools #editorTop .buttons{display:contents}
+.side-tools #editorTop #zoom{
+ position:absolute;right:0;top:0;flex-direction:column-reverse;height:auto;width:46px;padding:4px 0;
+}
+.side-tools #zoom button{height:40px;width:100%}
+.side-tools.viewer #pageInfo span{
+ position:absolute;white-space:nowrap;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;
+}
