@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/bloom.svg?v=7">
 <link rel="preload" media="(max-aspect-ratio: 109/100)" href="assets/tall.webp" as="image">
 <link rel="preload" media="(min-aspect-ratio: 109/100)" href="assets/study.webp" as="image">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" id="icons"><defs>
@@ -27,22 +27,19 @@
  <div id="surface">
    <div id="porcelain"></div>
    <img id="posted" src="board.png" alt="Whiteboard" aria-label="Whiteboard" data-zh-aria-label="白板" hidden>
-   <div id="sketch" aria-hidden="true">
-     <img src="assets/invitation.svg" draggable="false" alt="">
-     <svg class="greeting" viewBox="0 0 1800 1000">
-       <g class="en-only" transform="translate(414 466) rotate(-2 480 0) scale(1.21)">
-         <!-- Hand-lettered "Time for tea?" -->
-         <path d="M3-35Q41-41 95-37M52-38Q42 17 43 57M92-3Q88 19 88 42Q89 55 100 44M95-34l-1 3M121-6Q123 3 119 46C136-18 164-22 155 43C175-17 199-25 193 22Q188 53 207 41M224 22C279 20 262-19 241-6C211 14 220 68 267 38"/>
-         <path d="M310 55Q321-70 364-38M300 6Q332 1 349 3M378-4C349 4 344 52 377 46C412 41 410-17 375-3M424-7Q429 13 422 46Q435-10 464-4"/>
-         <path d="M537-38Q516 80 556 36M503-3L561-8M568 23C625 18 603-21 582-3C556 19 566 68 611 39M669 2C645-24 611 43 635 46C648 48 661 27 671-6Q661 64 684 40M707-22C722-56 785-53 778-20C773 3 733-4 736 24"/>
-         <circle cx="735" cy="52" r="4.7" stroke-width="2.5" fill="#403637"/>
-       </g>
-       <text class="zh-only" x="900" y="524" text-anchor="middle" transform="rotate(-2 900 465)">来喝杯茶吧</text>
-       <path d="M737 588Q965 555 1218 568Q1137 575 1090 588" stroke="#cb5536"/>
-     </svg>
+ </div>
+ <div id="frame" inert aria-hidden="true">
+   <i class="rim north"></i><i class="rim west"></i><i class="rim east"></i><i class="rim south"></i>
+   <i class="cap nw"></i><i class="cap ne"></i><i class="cap sw"></i><i class="cap se"></i>
+   <div class="shelf">
+     <span class="supply black"><i></i></span>
+     <span class="supply blue"><i></i></span>
+     <span class="supply red"><i></i></span>
+     <span class="supply green"><i></i></span>
+     <span class="supply felt"><i></i></span>
    </div>
  </div>
- <button id="enter" aria-label="View board" data-zh-aria-label="查看白板"><span class="pill dark"><svg><use href="#expand"/></svg><span data-zh="查看白板">View board</span></span></button>
+ <button id="enter" aria-label="View board" data-zh-aria-label="查看白板"><span class="pill"><svg><use href="#expand"/></svg><span data-zh="查看白板">View board</span></span></button>
  <div id="paper" hidden aria-label="Drag or pinch to explore the board" data-zh-aria-label="拖动或双指缩放白板" tabindex="0"></div>
 
  <div id="intro">
@@ -64,5 +61,5 @@
  </section>
  <div id="message" role="status" aria-live="polite"></div>
 </main>
-<script src="language.js?v=7"></script><script src="room.js?v=7"></script><script src="camera.js?v=7"></script><script src="board.js?v=7"></script>
+<script src="language.js?v=7"></script><script src="room.js?v=7"></script><script src="camera.js?v=8"></script><script src="board.js?v=7"></script>
 </body></html>

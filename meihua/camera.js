@@ -3,7 +3,7 @@ const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v)), lerp=(a,b,t)=>a+(b-a)*t;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const W=1800,H=1000, app=$('#app'),board=$('#surface'),paper=$('#paper'),entry=$('#enter');
-const room=$('#room'), fallback=$('#fallback'), kitty=$('#kitty');
+const frame=$('#frame'),room=$('#room'), fallback=$('#fallback'), kitty=$('#kitty');
 let shownHint=false,scene,view,progress=0,travel=false,focused=false,fov=1,px=0,py=0,baseScale,fit,boardBox,layout;
 let gl,program,texture,vertex,indexBuffer,idxCount=0,loaded=false,raf,plate;
 function startGL(){
@@ -113,11 +113,13 @@ function computeLayout(){
  const previous=layout;
  const safeTop=parseFloat(getComputedStyle(app).paddingTop)||0,safeBottom=parseFloat(getComputedStyle(app).paddingBottom)||0;
  const tight=w<720||h<550;
- const mt=(tight?61:88)+safeTop,mb=(tight?30:64)+safeBottom;
- const gap=tight?Math.min(19,w*.042):Math.min(78,w*.054);
- baseScale=Math.min((w-2*gap)/W,(h-mt-mb)/H);
- fit={x:w*.5,y:mt+(h-mt-mb)*.5,top:mt,bottom:h-mb,gap};
-
+ // Keep the frame and tray clear of the top controls and the private drawing dock.
+ const dock=app.classList.contains('viewer')?0:(w<690&&h>=490?128:h<550?54:81);
+ const mt=(tight?68:93)+safeTop,mb=(tight?60:78)+safeBottom+dock;
+ const gap=clamp(.041*w,17,70);
+ const width=Math.max(1,w-2*gap),height=Math.max(1,h-mt-mb);
+ baseScale=Math.min(width/W,height/H);
+ fit={x:w/2,y:mt+height/2,top:mt,bottom:mt+height,width,height};
  layout={w,h,bw,bh,x,y,viewMatrix};
  const dpr=Math.min(2,window.devicePixelRatio||1);
  if(gl){room.width=Math.round(w*dpr);room.height=Math.round(h*dpr);gl.viewport(0,0,room.width,room.height)}
@@ -128,7 +130,8 @@ function computeLayout(){
 function renderView(){
  const {w,h,bw,bh,x,y,viewMatrix}=layout;
  const scale=baseScale*fov;
- const scrollX=Math.max(0,(scale-baseScale)*W/2),scrollY=Math.max(0,(scale-baseScale)*H/2);
+ const vw=Math.min(fit.width,W*scale),vh=Math.min(fit.height,H*scale);
+ const scrollX=(W*scale-vw)/2,scrollY=(H*scale-vh)/2;
  px=clamp(px,-scrollX,scrollX);py=clamp(py,-scrollY,scrollY);
  const X=fit.x+px,Y=fit.y+py,left=X-W*scale/2,top=Y-H*scale/2;
  boardBox={left,top,width:W*scale,height:H*scale,scale};
@@ -150,10 +153,17 @@ function renderView(){
  const ew=Math.max(...box.map(p=>p[0]))-xmin,eh=Math.max(...box.map(p=>p[1]))-ymin;
  put(entry,xmin,ymin,ew,eh);
  entry.style.clipPath='polygon('+box.map(([x,y])=>(x-xmin)+'px '+(y-ymin)+'px').join(',')+')';
- const [mx,my]=point(viewMatrix,900,746);
+ // The entry affordance sits inside the projected lower corner, away from the writing area.
+ const inset=clamp(ew*.066,25,42);
+ const [mx,my]=point(viewMatrix,W*(1-inset/ew),H*(1-inset/eh));
  entry.style.setProperty('--x',(mx-xmin)+'px');entry.style.setProperty('--y',(my-ymin)+'px');
- entry.style.setProperty('--prompt',clamp(ew/625,.8,1.18));
- put(paper,left,top,scale*W,scale*H);
+ // Crop only the magnified content. Paper, frame and tray stay on the same plane.
+ const l=(scrollX-px)*progress,r=(scrollX+px)*progress;
+ const u=(scrollY-py)*progress,b=(scrollY+py)*progress;
+ board.style.clipPath=(l+r+u+b) ? 'inset('+[u,r,b,l].map(v=>v/scale+'px').join(' ')+')' : 'none';
+ put(frame,0,0,scale*W-l-r,scale*H-u-b);
+ apply(frame,mul(matrix,[1/scale,0,l/scale,0,1/scale,u/scale,0,0,1]));
+ put(paper,fit.x-vw/2,fit.y-vh/2,vw,vh);
  $('#porcelain').style.opacity=focus;
  $('#ratio').textContent=Math.round(fov*100)+'%';$('#minusZoom').disabled=fov<=1.001;$('#plusZoom').disabled=fov>=3.999;
 }
@@ -162,7 +172,9 @@ function zoomAt(z,x=fit.x,y=fit.y){
  px=x-fit.x-(x-fit.x-px)*target/fov;py=y-fit.y-(y-fit.y-py)*target/fov;fov=target;renderView()
 }
 function startZoom(){
- return layout.w/layout.h<.82 && !app.classList.contains("published") ? 1.5 : 1;
+ // Give an empty portrait board some height. Always fit an actual posted drawing.
+ if(layout.w/layout.h>=.82||app.classList.contains('published'))return 1;
+ return clamp(Math.round(fit.height*.64/(H*baseScale)*4)/4,1.25,2);
 }
 function travelTo(inside){
  if(travel||focused===inside)return;
@@ -171,7 +183,7 @@ function travelTo(inside){
  app.classList.toggle('inside',inside);app.classList.add('moving');
  $('#editor').hidden=false;
  entry.inert=kitty.inert=$('#intro').inert=true;
- paper.hidden=true;$('#editor').inert=true;
+ frame.inert=true;paper.hidden=true;$('#editor').inert=true;
  const start=performance.now(),length=reduced.matches?0:inside?830:680;
  const original={fov,px,py};
  function tick(now){
@@ -182,7 +194,7 @@ function travelTo(inside){
    renderView();
    if(t===1){
      travel=false;app.classList.remove('moving');
-     entry.inert=kitty.inert=$('#intro').inert=inside;paper.hidden=!inside;
+     entry.inert=kitty.inert=$('#intro').inert=inside;paper.hidden=!inside;frame.inert=!inside;
      $('#editor').inert=$('#editor').hidden=!inside;
      if(inside){
       paper.focus({preventScroll:true});
