@@ -9,6 +9,36 @@
 <link rel="preload" media="(max-aspect-ratio: 109/100)" href="assets/tall.webp?v=11" as="image">
 <link rel="preload" media="(min-aspect-ratio: 109/100)" href="assets/study.webp?v=11" as="image">
 <link rel="stylesheet" href="style.css?v=12">
+<style>
+/* Whiteboard drawing only. The room and close-up share this projected surface. */
+@font-face{font-family:TeaNotes;src:url("assets/board-notes.woff") format("woff");font-display:swap}
+@font-face{font-family:TeaJournal;src:url("assets/board-journal.woff") format("woff");font-display:swap}
+@font-face{font-family:TeaBrush;src:url("assets/board-brush.woff") format("woff");font-display:swap}
+#portfolio{color:#283741;fill:none;stroke:none;font:47px TeaNotes,"Chalkboard SE",cursive}
+#portfolio text{fill:currentColor;stroke:currentColor;stroke-width:.8;paint-order:stroke}
+#portfolio .drawing{stroke:#3d4145;stroke-width:7;fill:none}
+#portfolio .intro-notes{font-size:51px}
+#portfolio .headline,#portfolio .topic{font-family:TeaJournal,"Bradley Hand",cursive;color:#174e98}
+#portfolio .headline{font-size:106px}
+#portfolio .project-notes .headline{font-size:92px}
+#portfolio .byline{font-size:58px;stroke-width:1.9}
+#portfolio .seal text{font:41px TeaBrush,cursive;color:#b03430}
+#portfolio .topic{font-size:68px;color:#126951;stroke-width:1.6}
+#portfolio .home-note{color:#174e98;stroke:currentColor;font-size:59px}
+#portfolio .home-note a{display:none}
+#app.inside:not(.moving) #portfolio .home-note a{display:inline;pointer-events:auto;cursor:pointer}
+#portfolio .home-note rect{fill:transparent;stroke:none}
+#portfolio .home-note:has(a:is(:focus-visible,:hover)) rect{stroke:#174e98;stroke-width:4;stroke-dasharray:9 12}
+#app.inside:not(.moving) #surface:has(#portfolio:not([hidden])){z-index:4}
+#portfolio:lang(zh) .intro-notes,#portfolio:lang(zh) .project-notes{font-family:TeaNotes,TeaBrush,KaiTi,cursive}
+#portfolio:lang(zh) .intro-notes{font-size:49px}
+#portfolio:lang(zh) .headline{font:76px TeaBrush,KaiTi,cursive}
+#portfolio:lang(zh) .project-notes .headline{font-size:86px;letter-spacing:12px}
+#portfolio:lang(zh) .byline{font-size:55px}
+#portfolio:lang(zh) .seal{display:none}
+#portfolio:lang(zh) .project-notes{font-size:42px}
+#portfolio:lang(zh) .topic{font:61px TeaNotes,TeaBrush,KaiTi,cursive}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" id="icons"><defs>
@@ -26,6 +56,118 @@
  <button id="kitty" aria-label="Pet the cat" data-zh-aria-label="摸摸橘猫" tabindex="0"></button>
  <div id="surface">
    <div id="porcelain"></div>
+<svg id="portfolio" viewBox="0 0 1800 1000" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Xinyu Wang's introduction and selected projects" data-zh-aria-label="王新宇的自我介绍和项目经历">
+  <defs>
+    <g id="plum-ink" stroke="#b23430" stroke-width="4" fill="#df5849">
+      <path d="M-3-5C-34-53 31-59 9-9C41-49 71 4 16 5C61 21 20 64 4 16C-3 64-51 35-15 9C-68 20-46-41-3-5Z"/>
+      <path d="M-3-6L-7-19M4-5L13-17M7 2L21 5M1 4L6 19M-4 3L-16 11" stroke="#802f24" stroke-width="3"/>
+      <g fill="#ffd487" stroke="none"><circle cy="-19" cx="-7" r="4"/><circle cx="13" cy="-17" r="4"/><circle cx="21" cy="5" r="4"/><circle cx="6" cy="19" r="4"/><circle cx="-16" cy="11" r="4"/><circle r="6"/></g>
+    </g>
+  </defs>
+  <g aria-hidden="true" class="drawing">
+    <path d="M698 73 Q690 315 696 481 T691 928" stroke="#748b9b" stroke-width="4.8" opacity=".65"/>
+    <path d="M76 173 Q267 145 559 158 M318 174 Q451 161 523 167" stroke="#c84337" stroke-width="7"/>
+    <path transform="translate(33 -3)" d="M567 86l17-35m5 50 32-25m-20 47 34-7" stroke="#bc3b34" stroke-width="9"/>
+    <path d="M775 161 Q970 148 1316 155" stroke="#287960" stroke-width="7"/>
+    <g transform="translate(1739 57) rotate(-6)">
+      <path d="M0 2Q-51 5-88 37T-174 65Q-225 64-289 105M-88 37Q-112 36-147 15L-196-4M-176 65Q-199 64-215 49M-41 14Q-51 29-53 67" stroke="#563b35" stroke-width="7"/>
+      <path d="M-113 54q-4 33-32 52M-253 83q-27 5-54-8" stroke="#563b35" stroke-width="4"/>
+      <use href="#plum-ink" transform="translate(-68 22) scale(.95)"/>
+      <use href="#plum-ink" transform="translate(-173 65) rotate(30) scale(.8)"/>
+      <use href="#plum-ink" transform="translate(-248 82) scale(.52)"/>
+      <g fill="#cc4438" stroke="#a71f20" stroke-width="3.5">
+        <ellipse cx="-200" cy="-7" rx="11" ry="7" transform="rotate(18 -200 -7)"/><ellipse cx="-52" cy="69" rx="9" ry="13" transform="rotate(-18 -52 69)"/><ellipse cx="-146" cy="107" rx="8" ry="13" transform="rotate(45 -146 107)"/>
+      </g>
+    </g>
+  </g>
+  <g class="intro-notes">
+    <text class="headline" x="72" y="140" transform="rotate(-2 72 140)" data-zh="嗨，我是新宇！">Hi, I’m Ricky!</text>
+    <text class="byline" x="82" y="257" data-zh="Xinyu (Ricky) Wang">Xinyu Wang</text>
+    <g class="seal" transform="translate(363 206) rotate(-5)" aria-hidden="true">
+      <path d="M0 1Q40-2 92 2L93 50Q50 54 1 50Z" fill="none" stroke="#b03430" stroke-width="4.5"/>
+      <text x="6" y="40">新宇</text>
+    </g>
+    <text x="82" y="335" data-zh="我在特拉华大学攻读">I’m a PhD candidate in</text>
+    <text x="82" y="394" data-zh="统计与数据科学博士，">Statistics &amp; Data Science</text>
+    <text x="82" y="453" data-zh="研究监督降维。">at the University of Delaware.</text>
+    <text x="82" y="549" data-zh="面对成千上万个变量，">I study how to turn</text>
+    <text x="82" y="608" data-zh="怎样才能找出对预测">thousands of variables into</text>
+    <text x="82" y="667" data-zh="最有用的几个特征？">a few useful predictors.</text>
+  </g>
+  <g class="drawing" aria-hidden="true" transform="translate(73 706) rotate(-1 246 96)">
+    <path d="M0 151Q106 146 243 150T528 149" opacity=".68" stroke-width="4"/>
+    <path d="M58 137Q20 133 32 68Q34 23 39 12Q46 4 90 34Q123 20 155 32L198 7Q207 14 211 66Q224 77 216 113Q218 143 183 142Z" fill="#f4bf76"/>
+    <path d="M47 50L48 28 68 41M173 40L193 24 195 49" stroke="#b85834" stroke-width="5" fill="#ef9178"/>
+    <path d="M102 35L108 50M125 31L125 48M145 35L140 48M38 84l17 4M39 100l14 1" stroke="#c57532" stroke-width="8"/>
+    <path d="M71 82q9-17 21-2m48-1q10-16 21-1M105 95l11 0-5 5Zm6 6q-2 11-13 5m13-5q5 10 14 3" stroke-width="5"/>
+    <path d="M60 100L12 92M58 110l-42 6M170 96l54-12" stroke-width="4"/>
+    <path d="M146 149l22-91 168-1-29 90Z" stroke="#225988" fill="#deeff7"/>
+    <path d="M100 144l45 3 161-1 16-1" stroke="#225988" stroke-width="9"/>
+    <path d="M80 141q-4-17 14-19 24-4 27 20Q103 150 80 141Z" fill="#ffe8bf"/>
+    <use href="#plum-ink" transform="translate(240 102) scale(.44) rotate(25)"/>
+    <g transform="translate(387 39)" stroke="#257768">
+      <path d="M4 40q45 5 91 0-1 58-25 64H28Q9 97 4 40ZM96 49q29-10 26 11-3 15-32 19M-5 106q57 6 112-2"/>
+      <path d="M35 20Q18 5 31-7q12-11 1-23M63 20Q46 6 61-7q10-9 2-20" stroke-width="5"/>
+      <path d="M40 62q-11-9-15 2Q23 76 45 83Q63 64 54 60Q47 56 40 62Z" stroke="#ba4236" fill="#e56656" stroke-width="3"/>
+    </g>
+  </g>
+  <g class="home-note">
+    <text x="80" y="952">xinyuwang.net</text>
+    <path d="M80 966q135-8 294-6" stroke-width="4"/>
+    <path d="M406 937l18-18m-25 5-7 7q-13 15-1 25 12 10 25-4l8-8m-14-33 9-9q13-13 25-2 11 11-2 25l-7 7" stroke-width="6"/>
+    <a href="/" aria-label="Visit my full portfolio at xinyuwang.net" data-zh-aria-label="访问我的完整个人主页 xinyuwang.net"><rect x="62" y="874" width="402" height="109" rx="16"/></a>
+  </g>
+  <g class="project-notes">
+    <text class="headline" x="768" y="131" transform="rotate(-1 768 131)" data-zh="我的项目">Selected projects</text>
+    <g transform="translate(0 250)">
+      <g class="drawing" aria-hidden="true" transform="translate(750 6) rotate(-4 75 66)">
+        <path d="M74 34V9m-1 0L48-5M22 70l-9 1q-10 0-9 13v15q-2 10 18 7m102-37 12-1q10 0 9 14v14q1 11-17 10" stroke="#235a9e"/>
+        <path d="M21 60Q19 38 47 39L104 38Q130 40 128 64L128 103Q128 124 105 126L44 125Q19 124 21 103Z" fill="#dceaf5" stroke="#235a9e"/>
+        <path d="M47 71v14m54-14v14M62 98q13 12 27-1" stroke="#244657" stroke-width="9"/>
+        <circle cx="45" cy="-6" r="9" stroke="#b53d32" fill="#e96350"/>
+        <path d="M108 13q11 1 14 10M109-4q24 1 33 23" stroke="#268267" stroke-width="6"/>
+      </g>
+      <text class="topic" x="934" y="0" data-zh="机器人感知">Robot perception</text>
+      <text x="936" y="59" data-zh="我用 ROS 2 融合相机与激光雷达数据，">I fused camera and LiDAR data in ROS 2</text>
+      <text x="936" y="111" data-zh="确定物体相对车辆的位置。">to locate objects relative to a vehicle.</text>
+    </g>
+    <g transform="translate(0 448)">
+      <g class="drawing" aria-hidden="true" transform="translate(753 -19) rotate(4 70 65)">
+        <path d="M21 5l37-3 37 64-35 16Z" fill="#e7f1f9" stroke="#245c9b"/>
+        <path d="M125 2L91 3 51 68l35 13Z" fill="#f9dfd6" stroke="#bb4536"/>
+        <circle cx="73" cy="95" r="48" fill="#edf3f6" stroke="#354f69"/>
+        <path d="M73 65l10 18 21 3-16 16 4 21-19-10-19 10 4-22-16-15 22-3Z" stroke="#326295" fill="#c1d8e7" stroke-width="5"/>
+        <path d="M4 73l-13-7m13 31-16 3m148-29 14-8m-12 34 13 4" stroke="#bf4932" stroke-width="6"/>
+      </g>
+      <text class="topic" x="934" y="0" data-zh="Shopee 商品匹配">Shopee product matching</text>
+      <text x="936" y="59" data-zh="我们结合图像和商品标题匹配同款，">We matched product listings using images</text>
+      <text x="936" y="111" data-zh="获得 Kaggle 银牌，排名前 4%。">and text, earning Kaggle silver (top 4%).</text>
+    </g>
+    <g transform="translate(0 646)">
+      <g class="drawing" aria-hidden="true" transform="translate(748 2) rotate(-3 70 60)">
+        <path d="M9 0Q5 58 8 115Q79 113 154 116"/>
+        <path d="M12 94L32 64 55 76 77 34 97 59" stroke="#2456a0" stroke-width="9"/>
+        <path d="M98 59L118 34 133 44 152 7" stroke="#b53f30" stroke-dasharray="10 13" stroke-width="8"/>
+        <path d="M102 10l-1 103" stroke="#247c65" stroke-width="4" stroke-dasharray="6 13"/>
+        <circle cx="151" cy="6" r="7" fill="#c74734" stroke="#c74734"/>
+      </g>
+      <text class="topic" x="934" y="0" data-zh="时间序列预测">Time series forecasting</text>
+      <text x="936" y="59" data-zh="我用 PatchTST 预测用电量和微软股价，">I used PatchTST to forecast power demand</text>
+      <text x="936" y="111" data-zh="比较各模型的预测误差和运行时间。">and Microsoft stock prices.</text>
+    </g>
+    <g transform="translate(0 844)">
+      <g class="drawing" aria-hidden="true" transform="translate(752 -16) rotate(-3 70 60)">
+        <path d="M49 72Q45 51 68 48L131 49Q151 49 148 68L148 104Q147 120 128 120L131 143 101 120 68 121Q50 120 50 102Z" fill="#d9eee4" stroke="#27785d"/>
+        <path d="M4 18Q4 1 23 1L93 3Q111 4 110 21L110 55Q111 74 93 74L51 75 21 98 24 74Q3 75 3 55Z" stroke="#295c97" fill="#e3f1f9"/>
+        <path d="M29 38l2 0m23 0h2m23 0h2" stroke="#295c97" stroke-width="11"/>
+        <path d="M79 95l41-1" stroke="#24765e"/>
+      </g>
+      <text class="topic" x="934" y="0" data-zh="Talengine 多轮面试">Talengine interview agents</text>
+      <text x="936" y="59" data-zh="我用 LangGraph 让多个智能体">I used LangGraph to adapt each</text>
+      <text x="936" y="111" data-zh="根据简历和回答继续追问。">question to the previous reply.</text>
+    </g>
+  </g>
+</svg>
    <img id="posted" src="board.png" alt="Whiteboard" aria-label="Whiteboard" data-zh-aria-label="白板" hidden>
  </div>
  <div id="frame" inert aria-hidden="true">
@@ -62,5 +204,5 @@
  </section>
  <div id="message" role="status" aria-live="polite"></div>
 </main>
-<script src="language.js?v=7"></script><script src="room.js?v=7"></script><script src="cat.js?v=1"></script><script src="camera.js?v=12"></script><script src="board.js?v=7"></script>
+<script src="language.js?v=7"></script><script src="room.js?v=7"></script><script src="cat.js?v=1"></script><script src="camera.js?v=12"></script><script src="board.js?v=8"></script>
 </body></html>

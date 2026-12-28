@@ -1,12 +1,14 @@
 'use strict';
-// This site renders a single published image. The notebook lives on the owner's private site.
-const posted=$('#posted');
+// The public board shows the portfolio until the owner posts a drawing.
+const posted=$('#posted'), portfolio=$('#portfolio');
 function showPoster(){
  const published=posted.naturalWidth>1 && posted.naturalHeight>1;
  posted.hidden=!published;
- app.classList.toggle('published',published);
+ portfolio?.toggleAttribute('hidden',published);
+ app.classList.toggle('published',published || !!portfolio);
 }
 posted.addEventListener('load',showPoster);
+posted.addEventListener('error',showPoster);
 if(posted.complete)showPoster();
 function toast(message,duration=2500){
  const label=$('#message');
