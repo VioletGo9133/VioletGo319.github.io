@@ -81,7 +81,7 @@ progress::-moz-progress-bar{background:#eac486}
 			请先在浏览器里打开 JavaScript。
 		</noscript>
 
-		<div id="lost" hidden>画面中断了。请重新载入游戏。<button onclick="location.reload()">重新载入</button></div>
+		<div id="lost" hidden role="alert">画面已中断<br>重新载入后，在主菜单点「续行」回到最近的存档。没存档的进度可能丢失。<br><button onclick="location.reload()">重新载入</button></div>
 <div id="journey" hidden><section role="status"><div id="journeyTitle"></div><progress id="journeyProgress" aria-label="章节下载进度"></progress><div id="journeyIssue"></div><button id="journeyRetry" hidden>重新下载</button></section></div>
 <div id="status">
   <img id="status-splash" class="fullsize--true use-filter--true" src="index.png" alt="">
@@ -92,7 +92,7 @@ progress::-moz-progress-bar{background:#eac486}
     <div id="actions" hidden><button id="retry">兼容重试</button><button id="leave">返回试玩页</button></div>
   </div>
 </div>
-<link rel="stylesheet" href="touch.css?v=fc76e0c6da">
+<link rel="stylesheet" href="touch.css?v=553e465584">
 <script>
 /* Single-threaded Godot 4.7 launch. Keep this inline so the failure UI also
    works if a script or a stream fails before the engine becomes available. */
@@ -109,7 +109,7 @@ window.tyLite=lite;
 const sharp=lite&&!query.has('retry')&&query.get('sharp')==='1';
 const smallMemory=navigator.deviceMemory>0&&navigator.deviceMemory<=2;
 window.tyScenePreset=sharp?'sharp':lite&&!smallMemory&&!query.has('retry')?'flow':'default';
-const parts=[{"url":"lite-0.pck","size":4498624,"digest":"02d15006bba292992687844e5413ad10825b36d1bc9daab9b5d67069e47d4815","compressed":"680f68c0bbee"},{"url":"lite-1.pck","size":5092644,"digest":"96aa1b5eea8717e439463b0dc7613d62d4f97149c93f586caacc629c29c798c1"},{"url":"lite-2.pck","size":114832,"digest":"12f3e9beccbe3b16e570f399d384748061858611e2ce7fdcd9c92fa03c979c22"},{"url":"lite-3.pck","size":148984,"digest":"5dc1a9e58a0bd341d2c9f63bb05c8f4160cdea2099738f8e4b2c691d6fdfb7b1"},{"url":"lite-4.pck","size":123244,"digest":"22855c82a8df1f7c811eb6c5c57d39bf5e80c21e577034537d0d58a88d45c421"},{"url":"lite-5.pck","size":126104,"digest":"6adb299f769958d74b78b4e8b364da334ea8c5168f91bc6953dfcf6cea09e195"},{"url":"lite-6.pck","size":3765372,"digest":"3b3d7b0bc13dd8d2e2137040a18783f1b5702c9b270a488220f2078ebb875c66"}];
+const parts=[{"url":"lite-0.pck","size":4514232,"digest":"58e028ee47b777e88dba1c353b8d455250395c34688f815be2c1b58f5653df8b","compressed":"6f58a2377ab2"},{"url":"lite-1.pck","size":5092644,"digest":"96aa1b5eea8717e439463b0dc7613d62d4f97149c93f586caacc629c29c798c1"},{"url":"lite-2.pck","size":114832,"digest":"12f3e9beccbe3b16e570f399d384748061858611e2ce7fdcd9c92fa03c979c22"},{"url":"lite-3.pck","size":151000,"digest":"35d1bce3e4559db5bc81d7a26cea8245812575fb971679bfcdd822a0151a4e22"},{"url":"lite-4.pck","size":123244,"digest":"22855c82a8df1f7c811eb6c5c57d39bf5e80c21e577034537d0d58a88d45c421"},{"url":"lite-5.pck","size":126184,"digest":"754bb18e7539c019a666dcf6b571902269d122898bd8d15442866ee34be44b62"},{"url":"lite-6.pck","size":3765500,"digest":"e6755120fde29dd5b1fe6db8016a3762f9c0fdd96714b5ed455c04305db93976"}];
 const ios=/iPhone|iPod|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 window.tyApple=ios || (navigator.vendor==='Apple Computer, Inc.' && /Safari/.test(navigator.userAgent));
 window.tySafe=safe;
@@ -126,13 +126,20 @@ window.tyWorldRatio=()=>{
  return Math.min(1,world/window.tyCanvasRatio());
 };
 let finished=false,failed=false,last=Date.now(),stage='准备启动',hintTimer;
+const launchRequests=new Set();
 const received={wasm:0,pck:0};
 let config=null;
-const files={wasm:'aa99db51153b',pck:lite?parts[0].compressed:'198f54c091ec'};
-function report(message){if(failed)return;stage=message;caption.textContent=message;last=Date.now()}
+const files={wasm:'aa99db51153b',pck:lite?parts[0].compressed:'eb81b809c74b'};
+function moving(){
+ last=Date.now();
+ if(!failed&&!$('actions').hidden){notice.textContent='';$('actions').hidden=true}
+}
+function report(message){if(failed)return;stage=message;caption.textContent=message;moving()}
 function failure(err){
  if(failed||finished)return;
  failed=true;clearInterval(hintTimer);
+ for(const ctrl of launchRequests)ctrl.abort();
+ launchRequests.clear();
  console.error('Tingyuan launch failed',stage,err);
  caption.textContent='启动中断 · '+stage.split(' · ')[0];
  notice.textContent=(err&&err.message||String(err)).slice(0,175);
@@ -145,8 +152,17 @@ message('ty-loader');
 $('retry').onclick=()=>{const url=new URL(location.href);url.searchParams.delete('sharp');url.searchParams.set('safe','1');url.searchParams.set('lite','1');url.searchParams.set('retry',String(Date.now()));location.replace(url.href)};
 $('leave').onclick=()=>{if(window===parent)location.href='./';else message('tingyuan-exit')};
 $('canvas').addEventListener('webglcontextlost',e=>{
+ // The Web build cannot reuse resources from the lost WebGL context.
+ // Stop live inputs before the OS restores focus to the old canvas.
+ window.dispatchEvent(new Event('ty-context-lost'));
+ $('canvas').inert=true;
+ if(document.pointerLockElement)document.exitPointerLock?.();
  if(!finished)failure(new Error('画面中断了，可能是可用内存不够。请点「兼容重试」。'));
- else {document.getElementById('lost').hidden=false;}
+ else {
+  $('lost').hidden=false;
+  $('lost').querySelector('button').focus({preventScroll:true});
+  message({tingyuanControls:'interrupted'});
+ }
 });
 window.addEventListener('error',e=>{if(!finished&&e.message)failure(new Error(e.message))});
 window.addEventListener('unhandledrejection',e=>{if(!finished)failure(e.reason||new Error('浏览器初始化未完成。'))});
@@ -163,14 +179,16 @@ function script(src){
 }
 const label=kind=>kind==='wasm'?'加载引擎':'读取游戏资源';
 function track(kind,n){
+ if(failed)return;
  const expected=config.fileSizes['index.'+kind];
  received[kind]=Math.min(n,expected);
- const ratio=(received.wasm+received.pck)/meter.max;
- const percent=Math.floor(100*(lite?ratio:received[kind]/expected));
+ const total=received.wasm+received.pck;
+ const percent=Math.floor(100*(lite?total/meter.max:received[kind]/expected));
  const text=(sharp?'正在载入清晰版':lite?'正在载入流畅版':label(kind))+' · '+percent+'%';
- if(!failed&&caption.textContent!==text)report(text);
- last=Date.now();
- meter.value=ratio;
+ // Both fields are measured in decoded bytes. Avoid invalidating WebKit's
+ // progress control on every small decompressor chunk.
+ if(caption.textContent!==text||n===expected){report(text);meter.value=total}
+ else moving();
 }
 function timeout(promise,controller){
  let id;
@@ -179,7 +197,9 @@ function timeout(promise,controller){
  },22000)})]).finally(()=>clearTimeout(id))
 }
 async function transfer(kind,plain){
+ if(failed)throw new Error('启动已取消');
  const ctrl=new AbortController();
+ launchRequests.add(ctrl);
  const packed=!plain&&typeof DecompressionStream==='function';
  const split=lite&&kind==='pck';
  const path=split?(packed?'lite-boot.bin':parts[0].url):packed?'stream-'+kind+'.bin':'index.'+kind;
@@ -197,15 +217,16 @@ async function transfer(kind,plain){
     if(part.done){
      if(offset!==expected)throw new Error('资源下载不完整。');
      track(kind,offset);
-     if(kind==='wasm'&&(!lite||received.pck===config.fileSizes['index.pck']))report('正在启动引擎');
+     if(!lite?kind==='wasm':received.wasm+received.pck===meter.max)report('正在启动引擎');
+     launchRequests.delete(ctrl);
      sink.close();return;
     }
     offset+=part.value.byteLength;
     if(offset>expected)throw new Error('资源版本不一致。');
     sink.enqueue(part.value);track(kind,offset);
-   }catch(error){ctrl.abort();sink.error(error)}
+   }catch(error){launchRequests.delete(ctrl);ctrl.abort();sink.error(error)}
   },
-  cancel(reason){ctrl.abort();return reader.cancel(reason).catch(()=>{})}
+  cancel(reason){launchRequests.delete(ctrl);ctrl.abort();return reader.cancel(reason).catch(()=>{})}
  }),{headers:{'Content-Type':kind==='wasm'?'application/wasm':'application/octet-stream'}})
 }
 // Read the pack directly into one exact-size buffer. The filesystem takes ownership.
@@ -216,35 +237,63 @@ async function collect(r,kind){
  if(i!==data.length)throw new Error('文件不完整，请重试。');
  return data.buffer
 }
-window.tyFetch=file=>file==='index.wasm'?transfer('wasm',false).catch(()=>{report('重新读取引擎');return transfer('wasm',true)}):fetch(file);
+let earlyEngine=null;
+const engineResponse=()=>transfer('wasm',false).catch(err=>{
+ if(failed)throw err;
+ report('重新读取引擎');return transfer('wasm',true)
+});
+window.tyFetch=file=>{
+ if(file!=='index.wasm')return fetch(file);
+ const response=earlyEngine||engineResponse();
+ earlyEngine=null;
+ return response
+};
 window.tyInstantiate=async (r,imports)=>{
  try{
   if(!safe&&typeof WebAssembly.instantiateStreaming==='function')return await WebAssembly.instantiateStreaming(Promise.resolve(r),imports);
   const bytes=await collect(r,'wasm');return await WebAssembly.instantiate(bytes,imports)
  }catch(err){
+  if(failed)throw err;
   console.warn('Engine download or streaming failed. Retrying the original binary.',String(err));
   received.wasm=0;report('重新读取引擎');
   return await WebAssembly.instantiate(await collect(await transfer('wasm',true),'wasm'),imports)
  }
 };
+async function verifyPack(bytes,meta){
+ if(!window.crypto?.subtle)return;
+ const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+ if(Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('')!==meta.digest)throw new Error('版本校验失败');
+}
 // Runs in the same origin as Godot. A pack is not usable until the whole file
 // has been verified and copied to the in-memory filesystem. One request per id.
 function chapterLoader(game) {
  const pane=$('journey'),title=$('journeyTitle'),progress=$('journeyProgress'),retry=$('journeyRetry'),issue=$('journeyIssue');
  const names=['渡口','暗河旧渡','分水祠','借声还乡','沉城借日','雁回水驿','东岸水道'];
  const entries=new Map();
- let active=0;
+ let active=0,slowTimer;
+ function checkDelay(){
+  if(!active)return;
+  const item=entries.get(active);
+  if(item.ready||item.error)return;
+  if(Date.now()-item.last>=9000){
+   issue.textContent='下载暂时没有进展。可以继续等，也可以重新下载这一段。';
+   retry.hidden=false;
+  }else slowTimer=setTimeout(checkDelay,Math.max(200,9000-(Date.now()-item.last)));
+ }
  function refresh(id){
   if(active!==id)return;
   const item=entries.get(id);
   pane.hidden=false;
   title.textContent=(item.error?'无法抵达 · ':'正在前往 · ')+names[id];
   progress.max=parts[id].size;progress.value=item.bytes;
-  issue.textContent=item.error||Math.floor(100*item.bytes/progress.max)+'%';
+  issue.textContent=item.error||(item.ready?'正在进入场景':item.bytes===progress.max?'正在核对文件':Math.floor(100*item.bytes/progress.max)+'%');
   retry.hidden=!item.error;
+  clearTimeout(slowTimer);
+  if(!item.ready&&!item.error)slowTimer=setTimeout(checkDelay,9000);
  }
  async function download(id,state,again){
   const meta=parts[id],ctrl=new AbortController();
+  state.ctrl=ctrl;
   try {
    const r=await timeout(fetch(meta.url+'?v='+meta.digest.slice(0,12),{cache:again?'reload':'force-cache',signal:ctrl.signal}),ctrl);
    if(!r.ok||!r.body)throw new Error('HTTP '+r.status);
@@ -253,42 +302,55 @@ function chapterLoader(game) {
     const {done,value}=await timeout(reader.read(),ctrl);
     if(done)break;
     if(state.bytes+value.length>meta.size)throw new Error('文件大小异常');
-    bytes.set(value,state.bytes);state.bytes+=value.length;refresh(id);
+    if(entries.get(id)!==state)return;
+    bytes.set(value,state.bytes);state.bytes+=value.length;state.last=Date.now();
+    const percent=Math.floor(100*state.bytes/meta.size);
+    if(percent!==state.percent||!retry.hidden){state.percent=percent;refresh(id)}
    }
    if(state.bytes!==meta.size)throw new Error('下载中断');
-   if(window.crypto&&crypto.subtle){
-    const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
-    if(Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('')!==meta.digest)throw new Error('版本校验失败');
-   }
+   await verifyPack(bytes,meta);
+   if(entries.get(id)!==state)return;
    game.copyToFS('/tmp/ty_'+id+'.pck',bytes.buffer);
    state.ready=true;
   }catch(e){
    ctrl.abort();
-   if(!again){state.bytes=0;return download(id,state,true)}
+   if(entries.get(id)!==state)return;
+   if(!again){state.bytes=0;state.percent=-1;refresh(id);return download(id,state,true)}
    state.error='这段水路没能载入（'+String(e.message||e).slice(0,55)+'）。检查网络后重试。';
   }
   refresh(id)
  }
  function want(id,again=false){
   if(entries.has(id))return;
-  const state={bytes:0,ready:false,error:''};entries.set(id,state);
+  const state={bytes:0,ready:false,error:'',percent:-1,last:Date.now()};entries.set(id,state);
   download(id,state,again)
  }
- retry.onclick=()=>{if(!active)return;entries.delete(active);want(active,true);refresh(active)};
+ retry.onclick=()=>{
+  if(!active||retry.hidden)return;
+  const old=entries.get(active);
+  if(!old||old.ready)return;
+  entries.delete(active);old.ctrl?.abort();
+  want(active,true);refresh(active)
+ };
  window.tyWant=id=>want(id);
  window.tyNeed=id=>{active=id;want(id);if(!entries.get(id).ready)refresh(id)};
  window.tyAvailable=id=>entries.get(id)?.ready===true;
  window.tyInvalid=id=>{entries.set(id,{bytes:0,ready:false,error:'这一章没能打开，请重新下载。'});refresh(id)};
- window.tyResume=()=>{active=0;pane.hidden=true};
+ window.tyResume=()=>{clearTimeout(slowTimer);active=0;pane.hidden=true};
 }
-async function loadPack(engine){
+async function readPack(){
  let pack;
- try{pack=await collect(await transfer('pck',false),'pck')}
- catch(err){
-  console.warn('Retrying original game pack.',String(err));received.pck=0;
-  report('重新读取游戏资源');pack=await collect(await transfer('pck',true),'pck')
+ try{
+  pack=await collect(await transfer('pck',false),'pck');
+  if(lite)await verifyPack(pack,parts[0])
  }
- await engine.preloadFile(pack,'index.pck');
+ catch(err){
+  if(failed)throw err;
+  console.warn('Retrying original game pack.',String(err));received.pck=0;
+  report('重新读取游戏资源');pack=await collect(await transfer('pck',true),'pck');
+  if(lite)await verifyPack(pack,parts[0])
+ }
+ return pack
 }
 const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
 async function start(opts){
@@ -300,22 +362,35 @@ async function start(opts){
   throw new Error('需要支持 WebGL 2 和 WebAssembly 的浏览器。请尝试更新 iOS 后在 Safari 中打开。')
  }
  report('正在连接渡口');
- await Promise.all([script('touch.js?v=fc76e0c6da'),script('index.js?v=fc76e0c6da')]);
+ const scripts=Promise.all([script('touch.js?v=553e465584'),script('index.js?v=553e465584')]);
+ let earlyPack;
+ if(lite){
+  // Start both requests on the same turn as the engine glue. Give the
+  // response to Godot exactly once, without teeing the WASM stream or
+  // starting a second request. Keep full-quality mode sequential.
+  earlyEngine=engineResponse();
+  earlyPack=readPack();
+  earlyEngine.catch(failure);
+  earlyPack.catch(failure);
+ }
+ await scripts;
+ if(failed)return;
  if(typeof Engine!=='function'||typeof window.tyTouch!=='boolean')throw new Error('浏览器未能读取启动脚本。');
  const missing=Engine.getMissingFeatures({threads:false});
  if(missing.length)throw new Error('此浏览器无法启动 3D 画面。'+missing.join(' '));
  config.onExit=()=>{if(finished)message('tingyuan-exit');else failure(new Error('游戏没能启动。请点「兼容重试」。'))};
  const game=new Engine(config);
- report('加载引擎');
+ if(!received.pck&&!received.wasm)report('加载引擎');
  if(lite){
   // Only the small menu pack overlaps compilation. The full desktop pack stays sequential.
-  await Promise.all([game.init(config.executable),loadPack(game)]);
+  await Promise.all([game.init(config.executable),earlyPack.then(pack=>game.preloadFile(pack,'index.pck'))]);
+  earlyPack=null;
   chapterLoader(game);
  }else{
   await game.init(config.executable);
   if(failed)return;
   report('读取游戏资源');
-  await loadPack(game)
+  await game.preloadFile(await readPack(),'index.pck')
  }
  if(failed)return;
  report('正在布置渡口');
@@ -333,7 +408,7 @@ window.tyStart=cfg=>start(cfg).catch(failure);
 
 </script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":28940488,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":28958320,"index.wasm":39509339},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 window.tyStart(GODOT_CONFIG);
 </script>
 </body></html>

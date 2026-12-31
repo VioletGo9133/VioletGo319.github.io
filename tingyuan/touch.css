@@ -88,3 +88,13 @@
 @media(max-height:315px),(max-width:625px){#touch #tray button{padding-inline:5px;font-size:14px}#touch .satchel button{min-width:3.75em}#touch .satchel{gap:5px;padding:8px}}
 
 #touch #tray .pause{inset:auto}
+
+#touch.inventory #hot{visibility:hidden}
+#touch #walkkeys .ears{left:20%}
+#touch .choices button:nth-child(3):last-child{grid-column:1/-1}
+#touch[data-mode=puzzle] .choices [data-key=Q]{font-size:.92em}
+@media(max-height:320px){
+ #touch:is([data-mode=book],[data-mode=debate],[data-mode=letter],[data-mode=trial],[data-mode=question],[data-mode=puzzle]){--b:clamp(39px,12.5vh,46px)}
+ #touch .choices{grid-template-columns:repeat(2,minmax(0,auto))}
+ #touch .choices button{padding-inline:6px}
+}

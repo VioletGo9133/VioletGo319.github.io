@@ -138,6 +138,7 @@ body{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
 #turn button,#retryframe{border-radius:14px 2px;border:1px solid #b7985e;box-shadow:inset 0 0 0 3px #091b1c,inset 0 0 0 4px #99774870;background:#193032;padding:12px 26px}
 #turn button:active,#retryframe:active{color:#fff0cf;background:#893220}
 #framewait{font-size:16px;letter-spacing:.06em;flex-wrap:wrap;align-content:center}
+.hand #framewait{bottom:33px;padding-inline:clamp(16px,5vw,52px);text-align:center}
 #framewait:before{content:"";height:13px;width:13px;background:#a73e28;border:1px solid #f0c67f;transform:rotate(45deg)}
 @media(orientation:landscape) and (max-height:520px){
  main{width:94%;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
@@ -176,7 +177,7 @@ body{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
 <div id="mobileQuality" hidden class="switch" role="group" aria-label="手机画面和下载方式"><button id="lite" aria-pressed="true">流畅</button><button id="sharp" aria-pressed="false">清晰</button><button id="fine" aria-pressed="false">完整包</button></div>
 <p id="advice" aria-live="polite"></p>
 </section>
-<div class="row phone"><span><kbd>左摇杆</kbd>移动</span><span><kbd>右侧滑动</kbd>转头</span><span><kbd>跑</kbd>走跑切换</span><span><kbd>交互</kbd>拾取或交谈</span><span><kbd>捂耳</kbd>按住不放</span><span><kbd>···</kbd>药囊和异闻</span></div>
+<div class="row phone"><span><kbd>左摇杆</kbd>移动</span><span><kbd>右侧滑动</kbd>转头</span><span><kbd>跑</kbd>走跑切换</span><span><kbd>交互</kbd>拾取或交谈</span><span><kbd>捂耳</kbd>按住不放</span><span><kbd>药</kbd>药囊和异闻</span></div>
 <div class="row computer"><span><kbd>WASD</kbd>移动</span><span><kbd>Shift</kbd>奔跑</span><span><kbd>E</kbd>交互，长按跳过</span><span><kbd>F</kbd>开关手电</span><span><kbd>Q</kbd>按住捂耳</span><span><kbd>N</kbd>记忆之书</span><span><kbd>M</kbd>地图</span><span><kbd>P</kbd>暂停</span></div>
 <footer><div class="notes">
 <p class="note"><strong>下洞前</strong>有骷髅，也有鬼影会突然贴近。怕吓着的话，可以在设置里打开「减弱惊吓与扭曲」。</p>
@@ -207,14 +208,51 @@ const select=value=>{
  for(const id of Object.keys(modes))$('#'+id).setAttribute('aria-pressed',String(profile===id));
  $('#hint').textContent=(touch&&profile!=='fine'?'首次约 14 MB':'约 38 MB')+' · 有突脸惊吓';
  $('#advice').textContent=touch?modes[profile]:'进游戏后点一下画面，用鼠标转头。按 Esc 松开鼠标。';
- $('#tools span').textContent=touch?'左手移动，右手转头。点「···」用药。':'点画面转头　·　Esc 松开鼠标　·　P 暂停';
+ $('#tools span').textContent=touch?'左手移动，右手转头。点「药」用药。':'点画面转头　·　Esc 松开鼠标　·　P 暂停';
 };
 for(const id of Object.keys(modes))$('#'+id).onclick=()=>{profile=id;select(true)};
 select(touch);$('#pad').onclick=()=>select(true);$('#keys').onclick=()=>select(false);
 let launched=false;
-$('#retryframe').onclick=()=>{frame.src='play.html?v=fc76e0c6da&touch='+(touch?1:0)+'&safe=1&retry='+Date.now()};
+let recovering=false;
+$('#retryframe').onclick=()=>{
+ recovering=false;
+ $('#framewait').firstChild.textContent='正在打开游戏… ';
+ $('#retryframe').textContent='重新连接';
+ frame.src='play.html?v=553e465584&touch='+(touch?1:0)+'&safe=1&retry='+Date.now();
+};
 window.addEventListener('message',e=>{
- if(e.origin===location.origin&&e.source===frame.contentWindow&&['ty-loader','ty-running'].includes(e.data))$('#framewait').hidden=true
+ if(e.origin!==location.origin||e.source!==frame.contentWindow||recovering)return;
+ if(e.data?.tingyuanControls==='interrupted'){
+  recovering=true;
+  const panel=$('#framewait');
+  panel.firstChild.textContent='画面已中断。重新载入后，点「续行」回到最近的存档。';
+  panel.hidden=false;
+  $('#retryframe').textContent='重新载入';
+  // Discard the invalid WebGL resources and stop the old game ticking.
+  frame.src='about:blank';
+  $('#retryframe').focus({preventScroll:true});
+  return;
+ }
+ if(['ty-loader','ty-running'].includes(e.data))$('#framewait').hidden=true;
+});
+const gestures={
+ interrupted:'画面已中断，请重新载入。',
+ menu:'轻点画面上的选项',loading:'载入中，保持横屏',movie:'长按「跳过」可以略过演出',
+ walk:'左手移动，右手转头。点「药」用药。',cliff:'用方向键移动，点「抓放」控制绳索',
+ puzzle:'用左侧方向键操作，按住提示看线索。',map:'点「翻页」查看手记，点「返回」收起',
+ book:'连点两片交换位置。上下翻页。',debate:'上下换案，左右换说法。点「来源」查出处。',
+ letter:'上下翻页，点「合上」收起信簿',question:'先选答案，再点「作答」。还能重听。',
+ trial:'轻点放大，点「选择」取证或排入。',back:'轻点选项，点「返回」收起',wait:'等动作完成再移动'
+};
+window.addEventListener('message',e=>{
+ if(!touch||e.origin!==location.origin||e.source!==frame.contentWindow)return;
+ const m=e.data?.tingyuanControls;
+ if(m==='cliff'&&typeof e.data.cliffKeys==='string'){
+  const k=e.data.cliffKeys;
+  $('#tools span').textContent=({WASDF:'看岩钉上的箭头，按同方向攀爬。',WSFE:'按上借力，绿字亮起时点「抓放」。',FE:'点「抓放」继续，点「撤回」返回。',WS:'按上加速，按下减速。',F:'等待下一步，或点「撤回」。','':'正在落地…'})[k]||gestures.cliff;
+  return;
+ }
+ if(typeof m==='string'&&Object.prototype.hasOwnProperty.call(gestures,m))$('#tools span').textContent=gestures[m];
 });
 const landscape=matchMedia('(orientation:landscape)');
 function launch(){
@@ -222,7 +260,7 @@ function launch(){
  launched=true;
  $('#framewait').hidden=false;
  const mobile=profile==='fine'?'&safe=0&lite=0':'&safe=1&lite=1'+(profile==='sharp'?'&sharp=1':'');
- frame.src='play.html?v=fc76e0c6da&touch='+(touch?1:0)+(touch?mobile:(query.get('safe')==='1'?'&safe=1':''));
+ frame.src='play.html?v=553e465584&touch='+(touch?1:0)+(touch?mobile:(query.get('safe')==='1'?'&safe=1':''));
  frame.focus();
 }
 landscape.addEventListener('change',()=>{launch();if(frame.contentWindow&&touch&&!landscape.matches)frame.contentWindow.postMessage('ty-rotate',location.origin)});
