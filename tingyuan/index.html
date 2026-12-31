@@ -218,7 +218,7 @@ $('#retryframe').onclick=()=>{
  recovering=false;
  $('#framewait').firstChild.textContent='正在打开游戏… ';
  $('#retryframe').textContent='重新连接';
- frame.src='play.html?v=553e465584&touch='+(touch?1:0)+'&safe=1&retry='+Date.now();
+ frame.src='play.html?v=e9cef41b23&touch='+(touch?1:0)+'&safe=1&retry='+Date.now();
 };
 window.addEventListener('message',e=>{
  if(e.origin!==location.origin||e.source!==frame.contentWindow||recovering)return;
@@ -260,7 +260,7 @@ function launch(){
  launched=true;
  $('#framewait').hidden=false;
  const mobile=profile==='fine'?'&safe=0&lite=0':'&safe=1&lite=1'+(profile==='sharp'?'&sharp=1':'');
- frame.src='play.html?v=553e465584&touch='+(touch?1:0)+(touch?mobile:(query.get('safe')==='1'?'&safe=1':''));
+ frame.src='play.html?v=e9cef41b23&touch='+(touch?1:0)+(touch?mobile:(query.get('safe')==='1'?'&safe=1':''));
  frame.focus();
 }
 landscape.addEventListener('change',()=>{launch();if(frame.contentWindow&&touch&&!landscape.matches)frame.contentWindow.postMessage('ty-rotate',location.origin)});
